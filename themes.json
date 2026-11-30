@@ -1,4 +1,35 @@
 {
+    "09c9be3d-7d44-4093-9f34-a575895c2e1b": {
+        "id": "09c9be3d-7d44-4093-9f34-a575895c2e1b",
+        "name": "LUNARIS",
+        "description": "LUNARIS is a deep-violet liquid-glass Yasb bar theme one 40px top bar with grouped CPURAMGPU and weather rings, a network capsule, media pill and audio visualizer.",
+        "style": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/09c9be3d-7d44-4093-9f34-a575895c2e1b/styles.css",
+        "config": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/09c9be3d-7d44-4093-9f34-a575895c2e1b/config.yaml",
+        "readme": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/09c9be3d-7d44-4093-9f34-a575895c2e1b/readme.md",
+        "image": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/09c9be3d-7d44-4093-9f34-a575895c2e1b/image.png",
+        "author": "TKZ700",
+        "publish_date": "2026-11-30T17:17:22.328594",
+        "widgets": [
+            "Home",
+            "WHKD",
+            "Komorebi Workspaces",
+            "Komorebi Control",
+            "Taskbar",
+            "Clock",
+            "Media",
+            "Audio Visualizer",
+            "Systray",
+            "Memory",
+            "CPU",
+            "GPU",
+            "Open Meteo",
+            "Traffic",
+            "Language",
+            "Volume",
+            "Notifications",
+            "Power Menu"
+        ]
+    },
     "de35e654-f9b3-4dc8-8d85-35d792ab4873": {
         "id": "de35e654-f9b3-4dc8-8d85-35d792ab4873",
         "name": "Arch Tonal",
