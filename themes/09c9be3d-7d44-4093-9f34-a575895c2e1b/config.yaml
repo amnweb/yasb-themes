@@ -1,0 +1,504 @@
+watch_stylesheet: true
+watch_config: true
+debug: false
+tooltip:
+    offset: 8
+    blur_effect:
+        enabled: true
+        dark_mode: true
+        round_corners: true
+        round_corners_type: "normal"
+        border_color: "#382a58"
+komorebi:
+    start_command: "komorebic start --whkd "
+    stop_command: "komorebic stop --whkd"
+    reload_command: "komorebic stop --whkd && komorebic start --whkd"
+bars:
+    LUNARIS:
+        enabled: true
+        screens: ["*"]
+        class_name: "yasb-bar"
+        alignment:
+            position: "top"
+            align: "center"
+        animation:
+            enabled: true
+            duration: 400
+        blur_effect:
+            enabled: true
+            dark_mode: true
+            round_corners: true
+            border_color: "System"
+        window_flags:
+            always_on_top: true
+            windows_app_bar: true
+            hide_on_fullscreen: true
+        dimensions:
+            width: "100%"
+            height: 40
+        widgets:
+            left:
+                [
+                    "home",
+                    "shortcuts",
+                    "komorebi_workspaces",
+                    "komorebi_control",
+                    "taskbar",
+                ]
+            center: ["clock", "media", "audio_visualizer"]
+            right:
+                [
+                    "systray",
+                    "grouped_widgets",
+                    "traffic",
+                    "language",
+                    "volume",
+                    "notifications",
+                    "power_menu",
+                ]
+widgets:
+    home:
+        type: "yasb.home.HomeWidget"
+        options:
+            label: "\uf0c9"
+            menu_labels:
+                about: "\ue66A  About This PC"
+                system: "\uF423  System Settings"
+                task_manager: "\uf437  Task Manager"
+                hibernate: "\uf28e  Hibernate"
+                sleep: "\u23fe   Sleep"
+                restart: "\uead2   Restart"
+                shutdown: "\uf011   Shutdown"
+                lock: "\uea75   Lock"
+                logout: "\udb80\udf43   Logout"
+            menu_list:
+                - { title: "\uE617  User Home", path: "~" }
+                - { title: "\udb80\udd20  Download", path: "~\\Downloads" }
+                - { title: "\udb80\ude1a  Documents", path: "~\\Documents" }
+                - { title: "\uf03e  Pictures", path: "~\\Pictures" }
+            system_menu: true
+            power_menu: true
+            blur: true
+            border_color: "System"
+            round_corners_type: "normal"
+    shortcuts:
+        type: "yasb.whkd.WhkdWidget"
+        options:
+            label: "<span>\uf11c</span>"
+            keybindings:
+                - keys: "alt+i"
+                  action: "open_popup"
+    clock:
+        type: "yasb.clock.ClockWidget"
+        options:
+            label: "{%a %d %b %H:%M}"
+            label_alt: "{%A, %d %B %Y, %H:%M}"
+            locale: "en_EN" # Langugae for date, you can set your own, example fr_FR
+            #timezones: ["America/Montreal"]
+            callbacks:
+                on_middle: "next_timezone"
+                on_right: "exec cmd.exe /c start ms-clock:"
+            calendar:
+                blur: True
+                round_corners: True
+                round_corners_type: "normal"
+                border_color: "System"
+                alignment: "center"
+                direction: "down"
+                show_holidays: true
+                show_week_numbers: true
+                holiday_color: "#FF6464"
+    open_meteo:
+        type: "yasb.open_meteo.OpenMeteoWidget"
+        options:
+            label: "<span>{icon}</span> {temp}"
+            label_alt: "{location}: Min {min_temp}, Max {max_temp}, Humidity {humidity}"
+            update_interval: 900
+            hide_decimal: true
+            units: "metric"
+            forecast_days: 7
+            tooltip: true
+            icons:
+                sunnyDay: "\ue30d"
+                clearNight: "\ue32b"
+                cloudyDay: "\ue312"
+                cloudyNight: "\ue311"
+                drizzleDay: "\ue308"
+                drizzleNight: "\ue333"
+                rainyDay: "\ue308"
+                rainyNight: "\ue333"
+                snowyDay: "\ue30a"
+                snowyNight: "\ue335"
+                foggyDay: "\ue303"
+                foggyNight: "\ue346"
+                thunderstormDay: "\ue30f"
+                thunderstormNight: "\ue338"
+                default: "\uebaa"
+            callbacks:
+                on_left: "toggle_card"
+                on_middle: "do_nothing"
+                on_right: "toggle_label"
+            weather_card:
+                blur: true
+                round_corners: true
+                round_corners_type: "normal"
+                border_color: "None"
+                alignment: "right"
+                direction: "down"
+                icon_size: 64
+                show_hourly_forecast: true
+                time_format: "24h"
+                hourly_point_spacing: 76
+                hourly_icon_size: 32
+                icon_smoothing: true
+                temp_line_width: 2
+                current_line_color: "#8EAEE8"
+                current_line_width: 2
+                current_line_style: "dot"
+                hourly_gradient:
+                    enabled: false
+                    top_color: "#9379d3"
+                    bottom_color: "#271b3f"
+    # Volume - bar readout (icon + percent) with a glass slider popup.
+    # Left click opens the slider, right click toggles mute, wheel steps volume.
+    volume:
+        type: "yasb.volume.VolumeWidget"
+        options:
+            label: "<span>{icon}</span> {level}"
+            label_alt: "{level}"
+            tooltip: true
+            # List form: [muted, 0%, 1-33%, 34-66%, 67-100%]
+            # Solid FA speaker set - same visual weight as the keyboard/bell
+            # icons next to it. U+EEE8 is the speaker with an x (muted).
+            icons:
+                - "\ueee8"
+                - "\uf026"
+                - "\uf027"
+                - "\uf027"
+                - "\uf028"
+            callbacks:
+                on_left: "toggle_volume_menu"
+                on_right: "toggle_mute"
+            audio_menu:
+                blur: true
+                round_corners: true
+                round_corners_type: "normal"
+                border_color: "None"
+                alignment: "right"
+                direction: "down"
+                offset_top: 6
+                offset_left: 0
+                show_apps: false
+    power_menu:
+        type: "yasb.power_menu.PowerMenuWidget"
+        options:
+            label: "\uf011"
+            uptime: true
+            blur: true
+            blur_background: true
+            animation_duration: 200
+            button_row: 3
+            buttons:
+                shutdown: ["\uf011", "Shut Down"]
+                restart: ["\uead2", "Restart"]
+                signout: ["\udb80\udf43", "Sign out"]
+                hibernate: ["\uf28e", "Hibernate"]
+                sleep: ["\u23fe", "Sleep"]
+                cancel: ["\ueab8", "Close"]
+    notifications:
+        type: "yasb.notifications.NotificationsWidget"
+        options:
+            label: "<span>\udb80\udd78</span> {count}"
+            label_alt: "{count} notifications"
+            hide_empty: true
+            tooltip: false
+            callbacks:
+                on_left: "toggle_notification"
+                on_right: "toggle_menu"
+                on_middle: "toggle_label"
+    memory:
+        type: "yasb.memory.MemoryWidget"
+        options:
+            label: "<span>\uefc5</span>"
+            label_alt: "<span>\uefc5</span> {virtual_mem_outof}"
+            update_interval: 5000
+            progress_bar:
+                enabled: true
+                size: 14
+                thickness: 2
+                color: ["#b39ee8", "#7159b3"]
+                background_color: "#241c3a"
+            callbacks:
+                on_left: "toggle_menu"
+                on_right: "toggle_label"
+            menu:
+                enabled: true
+                show_graph: true
+                show_graph_grid: true
+                graph_history_size: 60
+            memory_thresholds:
+                low: 25
+                medium: 50
+                high: 90
+    cpu:
+        type: "yasb.cpu.CpuWidget"
+        options:
+            label: "<span>\uf4bc</span>"
+            label_alt: "<span>\uf4bc</span> {info[percent][total]:.0f}%"
+            progress_bar:
+                enabled: true
+                position: "left"
+                size: 14
+                thickness: 2
+                color: ["#b39ee8", "#7159b3"]
+                background_color: "#241c3a"
+            update_interval: 2000
+            menu:
+                enabled: true
+                show_graph: true
+                show_graph_grid: true
+                graph_history_size: 60
+            callbacks:
+                on_left: "toggle_menu"
+                on_right: "toggle_label"
+    gpu:
+        type: "yasb.gpu.GpuWidget"
+        options:
+            gpu_index: 0
+            label: "<span>\U000F08AE</span>"
+            label_alt: "<span>\U000F08AE</span> {info[utilization]}% | {info[temp]}°C"
+            update_interval: 2000
+            hide_decimal: true
+            progress_bar:
+                enabled: true
+                position: "left"
+                size: 14
+                thickness: 2
+                color: ["#b39ee8", "#7159b3"]
+                background_color: "#241c3a"
+            menu:
+                enabled: true
+                show_graph: true
+                show_graph_grid: true
+                graph_history_size: 60
+            callbacks:
+                on_left: "toggle_menu"
+                on_right: "toggle_label"
+            gpu_thresholds:
+                low: 30
+                medium: 60
+                high: 90
+    traffic:
+        type: "yasb.traffic.TrafficWidget"
+        options:
+            # One capsule: the cellular glyph sits in a lighter purple segment
+            # on the left edge, the live speeds follow on the dark glass.
+            # Spacing between the parts is CSS-only, so the label has no
+            # literal spaces (each <span> becomes its own QLabel).
+            label: "<span class='icon net-signal'>\U000F08BE</span><span class='icon net-down'>\uf063</span>{download_speed}<span class='icon net-up'>\uf062</span>{upload_speed}"
+            label_alt: "<span class='icon net-signal'>\U000F08BE</span><span class='icon net-down'>\uf063</span>{session_downloaded}<span class='icon net-up'>\uf062</span>{session_uploaded}"
+            update_interval: 1000
+            # Bytes match the "15.6 KB/s" readout the bar is modelled on.
+            speed_unit: "bytes"
+            menu:
+                blur: true
+                round_corners: true
+                round_corners_type: "normal"
+                border_color: "system"
+                alignment: "center"
+                direction: "down"
+            callbacks:
+                on_left: "toggle_menu"
+                on_middle: "toggle_label"
+                on_right: "exec cmd.exe /c start ms-settings:network-status"
+    taskbar:
+        type: "yasb.taskbar.TaskbarWidget"
+        options:
+            icon_size: 22
+            tooltip: false
+            show_only_visible: false
+            strict_filtering: false
+            monitor_exclusive: false
+            animation:
+                enabled: true
+            preview:
+                enabled: true
+                width: 450
+                delay: 400
+                padding: 12
+            ignore_apps:
+                processes: []
+                titles: []
+                classes: []
+    systray:
+        type: "yasb.systray.SystrayWidget"
+        options:
+            class_name: "systray"
+            label_collapsed: "\uf078"
+            label_expanded: "\uf077"
+            label_position: "right"
+            icon_size: 16
+            pin_click_modifier: "alt"
+            show_unpinned: false
+            show_unpinned_button: true
+            show_in_popup: true
+            icons_per_row: 3
+            popup:
+                blur: true
+                round_corners: true
+                round_corners_type: "normal"
+                border_color: "System"
+                alignment: "right"
+                direction: "down"
+                offset_top: 6
+                offset_left: 0
+            show_battery: false
+            show_volume: false
+            show_network: false
+            tooltip: true
+    media:
+        type: "yasb.media.MediaWidget"
+        options:
+            label: "{title}  ·  {artist}"
+            label_alt: "{title}"
+            hide_empty: true
+            callbacks:
+                on_left: "toggle_media_menu"
+                on_middle: "toggle_label"
+                on_right: "toggle_play_pause"
+            max_field_size:
+                label: 34
+                label_alt: 26
+            show_thumbnail: true
+            controls_only: false
+            controls_left: false
+            controls_hide: false
+            thumbnail_alpha: 100
+            thumbnail_edge_fade: True
+            thumbnail_corner_radius: 9 # Set to 0 for square corners
+            icons:
+                prev_track: "\ue622"
+                next_track: "\ue623"
+                play: "\uf5b0"
+                pause: "\ue62e"
+            media_menu:
+                blur: true
+                round_corners: true
+                round_corners_type: "normal"
+                border_color: "system"
+                alignment: "center"
+                direction: "down"
+                offset_top: 6
+                offset_left: 0
+                thumbnail_corner_radius: 12
+                thumbnail_size: 132
+                max_title_size: 110
+                max_artist_size: 64
+                show_source: true
+                show_volume_slider: true
+            media_menu_icons:
+                play: "\uf5b0"
+                pause: "\ue62e"
+                prev_track: "\ue622"
+                next_track: "\ue623"
+            scrolling_label:
+                enabled: true
+                update_interval_ms: 33
+                style: "left" # can be "left", "right", "bounce", "bounce-ease"
+                separator: " - "
+                label_padding: 10
+    komorebi_workspaces:
+        type: "komorebi.workspaces.WorkspaceWidget"
+        options:
+            label_offline: "Komorebi Offline"
+            label_workspace_btn: ""
+            label_workspace_active_btn: ""
+            label_workspace_populated_btn: ""
+            label_default_name: "{index}"
+            label_zero_index: false
+            hide_empty_workspaces: false
+            hide_if_offline: false
+    komorebi_control:
+        type: "komorebi.control.KomorebiControlWidget"
+        options:
+            label: "<span>\uf011</span>"
+            icons:
+                start: "\ue768"
+                stop: "\ue71a"
+                reload: "\ue72c"
+            run_whkd: true
+            run_ahk: false
+            run_masir: false
+            show_version: true
+            callbacks:
+                on_left: "toggle_menu"
+                on_middle: "do_nothing"
+                on_right: "do_nothing"
+            komorebi_menu:
+                blur: true
+                round_corners: true
+                round_corners_type: "normal"
+                border_color: "System"
+                alignment: "left"
+                direction: "down"
+                offset_top: 6
+                offset_left: 0
+    audio_visualizer:
+        type: "yasb.audio_visualizer.AudioVisualizerWidget"
+        options:
+            source: "auto"
+            style: "bars"
+            height: 16
+            smoothness: 55
+            sensitivity: 70
+            auto_gain: true
+            framerate: 60
+            freq_min: 50
+            freq_max: 10000
+            hide_idle: true
+            hide_idle_after: 2000
+            channels: "stereo"
+            mono_option: "average"
+            reverse: false
+            mirror: false
+            edge_fade: [6, 6]
+            bars:
+                count: 12
+                width: 3
+                gap: 2
+            waves:
+                width: 62
+
+    grouped_widgets:
+        type: "yasb.grouper.GrouperWidget"
+        options:
+            class_name: "grouped-widgets"
+            widgets: ["memory", "cpu", "gpu", "open_meteo"]
+            # Start expanded so CPU/GPU/weather stay visible on the bar.
+            # Flip enabled to true for a compact pill with a chevron toggle.
+            collapse_options:
+                enabled: false
+                expanded_label: "\uf054"
+                collapsed_label: "\uf053"
+                label_position: "right"
+    language:
+        type: "yasb.language.LanguageWidget"
+        options:
+            label: "<span>\uf11c</span> {lang[country_code]}"
+            label_alt: "{lang[full_name]}"
+            update_interval: 5
+            callbacks:
+                on_left: "toggle_menu"
+                on_middle: "do_nothing"
+                on_right: "toggle_label"
+            language_menu:
+                blur: true
+                round_corners: true
+                round_corners_type: "normal"
+                border_color: "None"
+                alignment: "right"
+                direction: "down"
+                offset_top: 6
+                offset_left: 0
+                show_layout_icon: true
+                layout_icon: "\uf11c"
