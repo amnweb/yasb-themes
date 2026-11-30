@@ -28,6 +28,10 @@ To update a theme, please follow these steps:
 > This applied to any other actions you want to take with the themes in this repository, such as deleting a theme.
 
 ## Latest Themes
+## [LUNARIS](themes/09c9be3d-7d44-4093-9f34-a575895c2e1b)
+
+<a title="LUNARIS YASB Theme" href="themes/09c9be3d-7d44-4093-9f34-a575895c2e1b"><img src="https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/09c9be3d-7d44-4093-9f34-a575895c2e1b/image.png" width="830px"></a>
+
 ## [Arch Tonal](themes/de35e654-f9b3-4dc8-8d85-35d792ab4873)
 
 <a title="Arch Tonal YASB Theme" href="themes/de35e654-f9b3-4dc8-8d85-35d792ab4873"><img src="https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/de35e654-f9b3-4dc8-8d85-35d792ab4873/image.png" width="830px"></a>
