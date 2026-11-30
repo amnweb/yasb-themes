@@ -1,0 +1,11 @@
+{
+    "id": "de35e654-f9b3-4dc8-8d85-35d792ab4873",
+    "name": "Arch Tonal",
+    "description": "A DankMaterialShell-style bar for Hyprland fans Material You tonal-spot colors from matugen, mapped to Material roles so any matugen scheme drops right in. Built-in widgets only.",
+    "style": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/de35e654-f9b3-4dc8-8d85-35d792ab4873/styles.css",
+    "config": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/de35e654-f9b3-4dc8-8d85-35d792ab4873/config.yaml",
+    "readme": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/de35e654-f9b3-4dc8-8d85-35d792ab4873/readme.md",
+    "image": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/de35e654-f9b3-4dc8-8d85-35d792ab4873/image.png",
+    "author": "Hisame1119",
+    "publish_date": "2026-11-30T11:05:10.409770"
+}
