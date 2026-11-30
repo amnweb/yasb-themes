@@ -1,0 +1,2517 @@
+/* Arch Tonal: Material You tonal-spot dark colors (matugen). Change the variables to recolor the whole bar. */
+:root {
+    --accent-light: #95cdf7;
+    --accent-icon: #95cdf7;
+    --accent: #95cdf7;
+    --accent-dark: #8b9198;
+    --on-accent: #00344e;
+    --surface: #1c2024;
+    --surface-rgb: 28, 32, 36;
+    --surface-high: #262a2f;
+    --surface-high-rgb: 38, 42, 47;
+    --on-surface: #e0e3e8;
+    --on-surface-rgb: 224, 227, 232;
+    --on-surface-variant: #c1c7ce;
+}
+
+/* ===================================================================
+   Quick Launch Widget Styles - Wiki Compliant
+   =================================================================== */
+
+/* Bar widget icon */
+.quick-launch-widget .icon {
+    font-size: 14px;
+    padding: 0 4px;
+}
+
+.quick-launch-widget .icon:hover {
+    color: #fff;
+}
+
+/* Popup - main container */
+.quick-launch-popup .container {
+    background-color: rgba(29, 29, 29, 0.452);
+}
+
+/* Search bar */
+.quick-launch-popup .search {
+    padding: 12px 16px;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.quick-launch-popup .search .loader-line {
+    color: #449bff;
+}
+
+.quick-launch-popup .search .search-icon {
+    font-family: "Segoe Fluent Icons";
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.6);
+    padding-right: 8px;
+    min-width: 18px;
+}
+
+.quick-launch-popup .search .search-submit-icon {
+    font-family: "Segoe Fluent Icons";
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.6);
+    min-width: 18px;
+}
+
+.quick-launch-popup .search .search-input {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 400;
+    padding: 4px 0;
+}
+
+/* Active provider prefix badge */
+.quick-launch-popup .search .prefix {
+    background: #2167d8;
+    border-radius: 6px;
+    color: #ffffff;
+    padding: -2px 8px 0 8px;
+    margin-top: 2px;
+    margin-right: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+    max-height: 28px;
+}
+
+/* Results list */
+.quick-launch-popup .results {
+    background: transparent;
+    padding: 8px;
+}
+
+.quick-launch-popup .results-list-view {
+    font-size: 16px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    color: #ffffff;
+}
+
+.quick-launch-popup .results-list-view .description {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 11px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+}
+
+.quick-launch-popup .results-list-view .separator {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    padding: 4px 0 4px 12px;
+}
+
+.quick-launch-popup .results-list-view::item {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.quick-launch-popup .results-list-view::item:hover,
+.quick-launch-popup .results-list-view::item:selected {
+    background-color: rgba(128, 130, 158, 0.1);
+}
+
+/* Empty state */
+.quick-launch-popup .results-empty-text {
+    font-size: 24px;
+    font-family: "JetBrainsMono NFP";
+    color: rgb(255, 255, 255);
+    padding-top: 8px;
+}
+
+/* Preview pane */
+.quick-launch-popup .preview {
+    background: rgba(0, 0, 0, 0);
+    border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.quick-launch-popup .preview .preview-text {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.85);
+    padding: 8px 12px;
+    font-family: "JetBrainsMono NFP";
+    background-color: rgba(255, 255, 255, 0.03);
+    border: none;
+}
+
+.quick-launch-popup .preview .preview-image {
+    background-color: rgba(255, 255, 255, 0.03);
+    padding: 8px 12px;
+}
+
+.quick-launch-popup .preview .preview-meta {
+    padding: 6px 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-family: "JetBrainsMono NFP";
+}
+
+.quick-launch-popup .preview .preview-meta .preview-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: rgb(255, 255, 255);
+    font-family: "JetBrainsMono NFP";
+    margin-bottom: 10px;
+    margin-left: -2px;
+}
+
+.quick-launch-popup .preview .preview-meta .preview-subtitle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.8);
+    font-family: "JetBrainsMono NFP";
+    padding-bottom: 1px;
+}
+
+/* Inline edit form */
+.quick-launch-popup .preview.edit .preview-title {
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    color: #ffffff;
+    padding: 8px 12px 4px 12px;
+}
+
+.quick-launch-popup .preview.edit .preview-line-edit {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    padding: 6px 8px;
+    margin: 0 12px;
+}
+
+.quick-launch-popup .preview.edit .preview-line-edit:focus {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.quick-launch-popup .preview.edit .preview-text-edit {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    padding: 6px 8px;
+    margin: 0 12px;
+}
+
+.quick-launch-popup .preview.edit .preview-text-edit:focus {
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.quick-launch-popup .preview.edit .preview-actions {
+    padding: 8px 12px;
+}
+
+.quick-launch-popup .preview.edit .preview-btn {
+    background: rgb(45, 46, 48);
+    border: none;
+    border-radius: 4px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    padding: 4px 16px;
+}
+
+.quick-launch-popup .preview.edit .preview-btn:hover {
+    background: rgb(59, 60, 63);
+}
+
+.quick-launch-popup .preview.edit .preview-btn.save {
+    background: rgb(12, 81, 190);
+    color: #ffffff;
+}
+
+.quick-launch-popup .preview.edit .preview-btn.save:hover {
+    background: rgb(19, 90, 204);
+}
+
+/* ===================================================================
+   Window Switcher Widget Styles
+   =================================================================== */
+
+.window-switcher-widget {}
+.window-switcher-widget .label {}
+.window-switcher-widget .icon {
+    font-family: "JetBrainsMono NFP";
+}
+
+/* Styling for the popup container */
+.window-switcher-popup {
+    background-color: rgba(18, 19, 20, 0.4);
+    padding: 10px;
+}
+
+/* Styling for each window item */
+.window-switcher-popup .item {
+    background-color: rgba(255, 255, 255, 0);
+    border-radius: 8px;
+    margin: 5px;
+    padding: 10px;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+/* Hover or keyboard-focus effect */
+.window-switcher-popup .item:hover,
+.window-switcher-popup .item.active {
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Window title text styling */
+.window-switcher-popup .title {
+    padding: 10px 10px 5px 10px;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.158);
+    font-family: "JetBrainsMono NFP";
+}
+
+/* ===================================================================
+   Memory Widget Styles - Wiki Compliant
+   =================================================================== */
+
+.memory-widget {
+    padding: 0;
+}
+
+.memory-widget .widget-container .icon {
+    font-size: 14px;
+    color: var(--accent);
+}
+
+/* Threshold status classes */
+.memory-widget .widget-container .label.status-low {
+    color: #a6e3a1;
+}
+
+.memory-widget .widget-container .label.status-medium {
+    color: #f9e2af;
+}
+
+.memory-widget .widget-container .label.status-high {
+    color: #fab387;
+}
+
+.memory-widget .widget-container .label.status-critical {
+    color: #f38ba8;
+}
+
+/* Progress bar */
+.memory-widget .progress-container {
+    margin-right: 6px;
+}
+
+/* Memory Popup */
+.memory-popup {
+    background-color: rgba(28, 28, 28, 0.7);
+    min-width: 400px;
+}
+
+.memory-popup .header {
+    background: transparent;
+    padding: 12px 16px;
+}
+
+.memory-popup .header .text {
+    font-size: 16px;
+    font-family: "JetBrainsMono NFP";
+    color: rgb(255, 255, 255);
+}
+
+.memory-popup .header .pin-btn {
+    font-size: 14px;
+    background: transparent;
+    font-family: "Segoe Fluent Icons";
+    border: none;
+    padding: 6px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.memory-popup .header .pin-btn:hover {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.memory-popup .header .pin-btn.pinned {
+    color: #ffffff;
+}
+
+/* Graph area */
+.memory-popup .graph-container {
+    background: transparent;
+    min-height: 64px;
+}
+
+.memory-popup .memory-graph {
+    color: var(--accent);
+}
+
+.memory-popup .memory-graph-grid {
+    color: rgba(255, 255, 255, 0.05);
+}
+
+.memory-popup .graph-title {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+    font-family: "JetBrainsMono NFP";
+    padding: 0 0 4px 14px;
+}
+
+/* Stats grid */
+.memory-popup .stats {
+    background: transparent;
+    padding: 16px;
+}
+
+.memory-popup .stats .stat-item {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 8px;
+}
+
+.memory-popup .stats .stat-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+    font-family: "JetBrainsMono NFP";
+    font-weight: 400;
+    padding: 6px 4px 2px 4px;
+}
+
+.memory-popup .stats .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    font-family: "JetBrainsMono NFP";
+    padding: 0 4px 12px 4px;
+}
+
+/* ===================================================================
+   CPU Widget Styles - Wiki Compliant
+   =================================================================== */
+
+.cpu-widget {
+    padding: 0 6px;
+}
+
+.cpu-widget .icon {
+    font-size: 12px;
+}
+
+/* Threshold status classes */
+.cpu-widget .widget-container .label.status-low {
+    color: #a6e3a1;
+}
+
+.cpu-widget .widget-container .label.status-medium {
+    color: #f9e2af;
+}
+
+.cpu-widget .widget-container .label.status-high {
+    color: #fab387;
+}
+
+.cpu-widget .widget-container .label.status-critical {
+    color: #f38ba8;
+}
+
+/* CPU Popup Menu */
+.cpu-popup {
+    background-color: rgba(var(--surface-rgb), 0.4);
+    min-width: 400px;
+}
+
+.cpu-popup .header {
+    background: transparent;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(69, 71, 90, 0.5);
+}
+
+.cpu-popup .header .text {
+    font-size: 16px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    color: var(--on-surface);
+}
+
+.cpu-popup .header .pin-btn {
+    font-size: 14px;
+    background: transparent;
+    font-family: "Segoe Fluent Icons";
+    border: none;
+    padding: 6px;
+    color: var(--on-surface-variant);
+}
+
+.cpu-popup .header .pin-btn:hover {
+    color: var(--on-surface);
+}
+
+.cpu-popup .header .pin-btn.pinned {
+    color: var(--accent);
+}
+
+.cpu-popup .graph-container {
+    background: transparent;
+    min-height: 64px;
+}
+
+.cpu-popup .cpu-graph {
+    color: var(--accent);
+}
+
+.cpu-popup .cpu-graph-grid {
+    color: rgba(69, 71, 90, 0.5);
+}
+
+.cpu-popup .graph-title {
+    font-size: 12px;
+    color: var(--on-surface-variant);
+    font-family: "JetBrainsMono NFP";
+    padding: 0 0 4px 14px;
+}
+
+.cpu-popup .stats {
+    background: transparent;
+    padding: 16px;
+}
+
+.cpu-popup .stats .stat-item {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(69, 71, 90, 0.5);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 8px;
+}
+
+.cpu-popup .stats .stat-label {
+    font-size: 13px;
+    color: var(--on-surface-variant);
+    font-family: "JetBrainsMono NFP";
+    font-weight: 400;
+    padding: 6px 4px 2px 4px;
+}
+
+.cpu-popup .stats .stat-value {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+    padding: 0 4px 12px 4px;
+}
+
+/* ===================================================================
+   Media Lite Widget Styles - Wiki Compliant
+   =================================================================== */
+
+.media-lite-widget {
+    padding: 0;
+    margin: 0;
+}
+
+.media-lite-widget .text {
+    padding: 0;
+}
+
+.media-lite-widget .label {
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+    color: #d2d6e2;
+    padding: 0 2px;
+}
+
+.media-lite-widget .title {
+    font-size: 12px;
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+    color: #d2d6e2;
+    padding: 0 2px;
+}
+
+.media-lite-widget .artist {
+    font-size: 11px;
+    color: var(--on-surface-variant);
+    font-family: "JetBrainsMono NFP";
+    padding: 0 2px;
+}
+
+/* Popup */
+.media-lite-menu {
+    min-width: 280px;
+    max-width: 280px;
+    background-color: rgba(var(--surface-rgb), 0.55);
+}
+
+.media-lite-menu .header {
+    padding: 16px 16px 0 16px;
+}
+
+.media-lite-menu .thumbnail {
+    cursor: pointer;
+}
+
+.media-lite-menu .controls {
+    padding: 24px 16px 24px 16px;
+}
+
+.media-lite-menu .title {
+    font-size: 15px;
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+    color: var(--on-surface);
+}
+
+.media-lite-menu .artist {
+    font-size: 12px;
+    font-weight: 600;
+    color: #a6adc8;
+    font-family: "JetBrainsMono NFP";
+    margin-top: 4px;
+    margin-bottom: 16px;
+}
+
+.media-lite-menu .source {
+    min-width: 16px;
+    min-height: 16px;
+    padding: 0;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.media-lite-menu .volume-button {
+    font-family: "Segoe Fluent Icons";
+    font-size: 16px;
+    min-width: 24px;
+    min-height: 24px;
+    color: var(--on-surface);
+}
+
+.media-lite-menu .volume-button.muted {
+    color: #a0a0a0;
+}
+
+.media-lite-menu .volume-button.unavailable {
+    color: #4e525c;
+}
+
+.media-lite-menu .volume-slider-popup {
+    background-color: rgba(24, 24, 37, 0.95);
+    border: 1px solid #45475a;
+    border-radius: 10px;
+    padding: 12px 8px;
+}
+
+.media-lite-menu .volume-slider {
+    min-height: 120px;
+    max-height: 120px;
+}
+
+.media-lite-menu .volume-slider::groove {
+    background: rgba(255, 255, 255, 0.1);
+    width: 3px;
+    border-radius: 2px;
+}
+
+.media-lite-menu .volume-slider::sub-page {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.media-lite-menu .volume-slider::add-page {
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+.media-lite-menu .btn {
+    font-family: "Segoe Fluent Icons";
+    font-size: 14px;
+    font-weight: 400;
+    margin: 4px 2px;
+    min-width: 40px;
+    max-width: 40px;
+    min-height: 40px;
+    max-height: 40px;
+    border-radius: 20px;
+    transition: background-color 0.08s, opacity 0.08s;
+    opacity: 1;
+    cursor: pointer;
+    color: #9498a8;
+}
+
+.media-lite-menu .btn:clicked,
+.media-lite-menu .btn:pressed {
+    opacity: 0.5;
+}
+
+.media-lite-menu .btn:hover {
+    color: var(--on-surface);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.media-lite-menu .btn.play {
+    background-color: var(--accent);
+    color: var(--on-accent);
+    font-size: 18px;
+}
+
+.media-lite-menu .btn.play:hover {
+    background-color: var(--accent);
+}
+
+.media-lite-menu .btn.shuffle.active,
+.media-lite-menu .btn.repeat.active {
+    color: var(--accent);
+}
+
+.media-lite-menu .btn.disabled:hover,
+.media-lite-menu .btn.disabled {
+    color: #4e525c;
+    background-color: rgba(0, 0, 0, 0);
+    opacity: 1;
+    cursor: default;
+}
+
+.media-lite-menu .playback-time {
+    font-size: 11px;
+    font-family: "JetBrainsMono NFP";
+    color: var(--on-surface-variant);
+}
+
+.media-lite-menu .progress-slider {
+    height: 10px;
+    margin: 2px 0;
+    border-radius: 3px;
+}
+
+.media-lite-menu .progress-slider::groove {
+    background: rgba(255, 255, 255, 0.1);
+    height: 2px;
+    border-radius: 3px;
+}
+
+.media-lite-menu .progress-slider::groove:hover {
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.media-lite-menu .progress-slider::sub-page {
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+/* ===================================================================
+   Komorebi Workspaces Widget Styles - Application Icons Mode
+   =================================================================== */
+.komorebi-workspaces {
+    padding: 0;
+}
+.komorebi-workspaces .ws-btn {
+    border: 1px solid transparent;
+    background-color: transparent;
+    margin: 0 4px;
+    margin: 0 2px;
+    padding: 2px 4px;
+    min-height: 20px;
+    border-radius: 8px;
+    color: rgba(var(--on-surface-rgb), 0.4); /* color of the dot */
+    font-size: 14px;
+}
+/* hover */
+.komorebi-workspaces .ws-btn:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #ffffff;
+}
+/* workspace with apps (capsule) */
+.komorebi-workspaces .ws-btn.populated {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+/* active workspace */
+.komorebi-workspaces .ws-btn.active {
+    background-color: var(--accent);
+    border: 1px solid var(--accent-light);
+    color: var(--on-accent);
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+/* hover on a workspace with apps or on the active one */
+.komorebi-workspaces .ws-btn.populated:hover,
+.komorebi-workspaces .ws-btn.active:hover {
+    background-color: rgba(255, 255, 255, 0.22);
+}
+/* app icons */
+.komorebi-workspaces .ws-btn .icon {
+    margin: 0 2px;
+    padding: 0;
+}
+.komorebi-workspaces .offline-status {
+    color: rgba(var(--on-surface-rgb), 0.5);
+    font-size: 12px;
+    padding: 0 0 0 4px;
+    font-weight: 600;
+}
+/* --- Komorebi Active Layout --- */
+.komorebi-active-layout {
+    padding: 0;
+}
+
+/* ===================================================================
+   Clock Widget Styles - Wiki Compliant
+   =================================================================== */
+
+.clock-widget {
+    padding: 0 0 0 6px;
+}
+
+.clock-widget .icon {
+    color: #ffffff;
+    font-size: 14px;
+    padding-right: 4px;
+}
+
+.clock-widget .icon.alarm {
+    color: #f38ba8;
+    margin-left: 4px;
+}
+
+.clock-widget .label {
+    color: #ffffff;
+}
+
+.clock-widget .label.alarm {
+    color: #f38ba8;
+    margin-left: 4px;
+}
+
+/* Calendar, Alarm, and Timer Popups */
+.clock-popup.alarm,
+.clock-popup.timer,
+.clock-popup.calendar {
+    min-width: 460px;
+    background-color: rgba(var(--surface-rgb), 0.4);
+}
+
+.clock-popup.calendar .calendar-table,
+.clock-popup.calendar .calendar-table::item {
+    background-color: rgba(var(--surface-rgb), 0);
+    color: rgba(162, 177, 196, 0.85);
+    font-family: "JetBrainsMono NFP";
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+}
+
+.clock-popup.calendar .calendar-table::item:selected {
+    color: #282936;
+    font-weight: bold;
+    background-color: var(--accent);
+    border-radius: 12px;
+}
+
+.clock-popup.calendar .day-label {
+    margin-top: 20px;
+}
+
+.clock-popup.calendar .day-label,
+.clock-popup.calendar .month-label,
+.clock-popup.calendar .year-label,
+.clock-popup.calendar .date-label {
+    font-family: "JetBrainsMono NFP";
+    font-size: 16px;
+    color: #fff;
+    font-weight: 700;
+    min-width: 180px;
+    max-width: 180px;
+}
+
+.clock-popup.calendar .month-label {
+    font-weight: normal;
+}
+
+.clock-popup.calendar .year-label {
+    font-weight: normal;
+}
+
+.clock-popup.calendar .date-label {
+    font-size: 88px;
+    font-weight: 900;
+    color: rgb(255, 255, 255);
+    margin-top: -20px;
+}
+
+.clock-popup.calendar .extended-container {
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: transparent;
+    padding-left: 16px;
+}
+
+.clock-popup.calendar .extended-container .button.alarm.small,
+.clock-popup.calendar .extended-container .button.timer.small {
+    min-width: 32px;
+    min-height: 16px;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 2px;
+}
+
+.clock-popup.calendar .extended-container .upcoming-events-header {
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    margin: 4px 0 8px 0;
+    color: #d2d6e2;
+}
+
+.clock-popup.calendar .extended-container .upcoming-events-item {
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    padding: 3px 0;
+    color: #b2b6c0;
+}
+
+.clock-popup.calendar .extended-container .upcoming-events-item:hover {
+    color: #ced1d8;
+}
+
+/* Alarm and Timer Dialog */
+.clock-popup.timer .clock-popup-container,
+.clock-popup.alarm .clock-popup-container {
+    padding: 16px;
+}
+
+.clock-popup.timer .clock-popup-footer,
+.clock-popup.alarm .clock-popup-footer {
+    padding: 16px;
+    border-top: 1px solid rgb(0, 0, 0);
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.clock-popup .clock-label-timer {
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    color: #8d9196;
+}
+
+.clock-popup .clock-input-time {
+    font-size: 48px;
+    background-color: transparent;
+    border: none;
+    font-family: monospace, "Tahoma", "JetBrainsMono NFP";
+    font-weight: 600;
+    color: #ced3d8;
+}
+
+.clock-popup .clock-input-time.colon {
+    padding-bottom: 8px;
+}
+
+/* Dialog Buttons */
+.clock-popup .button {
+    border-radius: 4px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    font-size: 13px;
+    min-height: 28px;
+    min-width: 64px;
+    margin: 4px 0;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.clock-popup .button.save,
+.clock-popup .button.start,
+.clock-popup .button.delete,
+.clock-popup .button.cancel {
+    min-width: 120px;
+}
+
+.clock-popup .button.save,
+.clock-popup .button.start {
+    background-color: rgba(0, 110, 255, 0.5);
+    margin-right: 8px;
+}
+
+.clock-popup .button.save:hover,
+.clock-popup .button.start:hover {
+    background-color: rgba(0, 110, 255, 0.7);
+}
+
+.clock-popup .button.delete {
+    background-color: rgba(255, 80, 80, 0.5);
+}
+
+.clock-popup .button.delete:hover {
+    background-color: rgba(255, 80, 80, 0.7);
+}
+
+.clock-popup .button.is-alarm-enabled {
+    background-color: rgba(0, 110, 255, 0.5);
+}
+
+.clock-popup .button.is-alarm-enabled:hover {
+    background-color: rgba(0, 110, 255, 0.7);
+}
+
+.clock-popup .button.is-alarm-disabled {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.clock-popup .button.day {
+    background-color: rgba(255, 255, 255, 0.1);
+    max-height: 20px;
+    min-height: 20px;
+}
+
+.clock-popup .button.day:checked {
+    background-color: rgba(0, 110, 255, 0.5);
+}
+
+.clock-popup .button.quick-option {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.clock-popup .button.quick-option:checked {
+    background-color: rgba(0, 110, 255, 0.5);
+}
+
+.clock-popup .button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.clock-popup .button:disabled {
+    background-color: rgba(100, 100, 100, 0.2);
+    color: rgba(150, 150, 150, 0.7);
+}
+
+.clock-popup .alarm-input-title {
+    font-size: 14px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    color: #d2d6e2;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 4px 8px;
+    margin-top: 8px;
+    outline: none;
+    min-width: 300px;
+}
+
+.clock-popup .alarm-input-title:focus {
+    border: 1px solid #0078D4;
+}
+
+/* Active Alarm Popup */
+.active-alarm-window {
+    background-color: rgba(255, 255, 255, 0.048);
+    max-width: 500px;
+    min-width: 500px;
+    padding: 32px;
+}
+
+.active-alarm-window .alarm-title-icon {
+    font-size: 64px;
+    color: #ffffff;
+    margin-bottom: 16px;
+}
+
+.active-alarm-window .alarm-title {
+    font-size: 24px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    color: #ffffff;
+    max-width: 500px;
+    min-width: 500px;
+}
+
+.active-alarm-window .alarm-info {
+    font-size: 16px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    color: #b2b6c0;
+    margin-bottom: 32px;
+}
+
+.active-alarm-window .button {
+    border-radius: 4px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    font-size: 14px;
+    min-height: 36px;
+    min-width: 100px;
+    margin: 0 4px;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.active-alarm-window .button:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ===================================================================
+   Open Meteo Weather Widget Styles - Wiki Compliant
+   (no API key needed - https://open-meteo.com/)
+   =================================================================== */
+
+.open-meteo-widget {
+    padding: 0 6px;
+}
+
+.open-meteo-widget .icon {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.open-meteo-widget .label {
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.8);
+    padding-left: 4px;
+}
+
+/* Weather Card Popup */
+.open-meteo-card {
+    background-color: rgba(27, 26, 26, 0.5);
+    min-width: 500px;
+}
+
+.open-meteo-card-today .label {
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 400;
+    color: rgb(163, 163, 163);
+}
+
+.open-meteo-card-today .label.location {
+    font-size: 32px;
+    font-weight: 700;
+    font-family: "JetBrainsMono NFP";
+    color: rgb(255, 255, 255);
+}
+
+.open-meteo-card-today .label.sunrisesunset {
+    font-size: 18px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    color: rgb(201, 204, 159);
+}
+
+.open-meteo-card-today .label.sunrisesunset-icon {
+    font-size: 18px;
+    color: rgb(201, 204, 159);
+    font-family: "JetBrainsMono NFP";
+}
+
+/* 7-day forecast cards */
+.open-meteo-card-day {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    padding: 4px;
+    min-width: 70px;
+}
+
+.open-meteo-card-day .day-name {
+    font-family: "JetBrainsMono NFP";
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.open-meteo-card-day .day-temp-max {
+    font-family: "JetBrainsMono NFP";
+    font-weight: 700;
+    font-size: 16px;
+    color: rgb(255, 255, 255);
+}
+
+.open-meteo-card-day .day-temp-min {
+    font-family: "JetBrainsMono NFP";
+    color: rgb(255, 255, 255);
+    font-weight: 400;
+    font-size: 13px;
+}
+
+.open-meteo-card-day.active {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.open-meteo-card-day:hover {
+    background-color: rgba(255, 255, 255, 0.04);
+}
+
+/* Hourly chart */
+.open-meteo-card .hourly-container {
+    border: none;
+    background-color: transparent;
+    min-height: 120px;
+}
+
+.open-meteo-card .hourly-data {
+    font-size: 11px;
+    font-weight: 700;
+    font-family: "JetBrainsMono NFP";
+}
+
+.open-meteo-card .hourly-data.temperature {
+    background-color: #c9be48;
+}
+
+.open-meteo-card .hourly-data.rain {
+    background-color: #4a90e2;
+}
+
+.open-meteo-card .hourly-data.snow {
+    background-color: #a0c4ff;
+}
+
+.open-meteo-card .hourly-data .hourly-rain-animation {
+    color: rgba(150, 200, 255, 40);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.open-meteo-card .hourly-data .hourly-snow-animation {
+    color: rgba(255, 255, 255, 150);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+/* Hourly forecast toggle buttons */
+.open-meteo-card .hourly-data-buttons {
+    margin-top: 11px;
+    margin-left: 11px;
+}
+
+.open-meteo-card .hourly-data-button {
+    border-radius: 4px;
+    min-height: 24px;
+    min-width: 24px;
+    max-width: 24px;
+    max-height: 24px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.3);
+    border: 1px solid transparent;
+}
+
+.open-meteo-card .hourly-data-button.active {
+    color: #fff;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Location search dialog */
+.open-meteo-card .search-head {
+    font-size: 18px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.open-meteo-card .search-description {
+    font-size: 14px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.7);
+    padding-bottom: 8px;
+}
+
+.open-meteo-card .no-data-icon {
+    font-size: 88px;
+}
+
+.open-meteo-card .no-data-text {
+    font-size: 16px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 400;
+}
+
+.open-meteo-card .search-input {
+    padding: 8px 12px;
+    border: 1px solid #5e6070;
+    border-radius: 6px;
+    background-color: rgba(var(--surface-rgb), 0.1);
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+    font-size: 14px;
+}
+
+.open-meteo-card .search-input:focus {
+    border: 1px solid var(--accent);
+    background-color: rgba(var(--surface-rgb), 0.2);
+}
+
+.open-meteo-card .search-results {
+    border: 1px solid #45475a00;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0);
+    color: #cbced8;
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+}
+
+.open-meteo-card .search-results::item {
+    padding: 6px;
+}
+
+.open-meteo-card .search-results::item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ===================================================================
+   Systray Widget Styles
+   =================================================================== */
+
+.systray {
+    background: transparent;
+    border: none;
+    margin: 0;
+}
+
+.systray .unpinned-container {
+    background: transparent;
+}
+
+.systray .pinned-container {
+    background: transparent;
+}
+
+.systray .button {
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.systray .button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.systray .button.drag-over {
+     background: rgba(255, 255, 255, 0.4);
+}
+
+.systray .pinned-container.drop-target {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.systray .unpinned-visibility-btn {
+    border-radius: 4px;
+    height: 20px;
+    width: 16px;
+    border: none;
+    outline: none;
+    font-family: "JetBrainsMono NFP";
+    font-size: 11px;
+}
+
+.systray .unpinned-visibility-btn:checked {
+    background: transparent;
+}
+
+.systray .unpinned-visibility-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Popup styles (when show_in_popup is true) */
+.systray-popup .button.drag-over {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.systray-popup {
+    background-color: rgba(48, 48, 48, 0.6);
+    padding: 4px;
+}
+
+.systray-popup .button {
+    padding: 10px;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+}
+
+.systray-popup .button:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* ===================================================================
+   Disk Widget Styles - Wiki Compliant
+   =================================================================== */
+
+.disk-widget {
+    padding: 0 6px;
+    font-size: 11px;
+}
+
+/* Threshold status classes */
+.disk-widget .widget-container .label.status-low {
+    color: #a6e3a1;
+}
+
+.disk-widget .widget-container .label.status-medium {
+    color: #f9e2af;
+}
+
+.disk-widget .widget-container .label.status-high {
+    color: #fab387;
+}
+
+.disk-widget .widget-container .label.status-critical {
+    color: #f38ba8;
+}
+
+/* Disk Group Popup */
+.disk-group {
+    background-color: rgba(var(--surface-rgb), 0.4);
+}
+
+.disk-group-row {
+    min-width: 220px;
+    max-width: 220px;
+    max-height: 40px;
+    margin: 0;
+    padding: 0;
+    border-radius: 6px;
+    border: 1px solid rgba(128, 128, 128, 0);
+}
+
+.disk-group-row:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.disk-group-label-bar {
+    max-height: 8px;
+    border: 0px solid rgba(128, 128, 128, 0);
+    background-color: rgba(137, 180, 250, 0.1);
+    border-radius: 4px;
+}
+
+.disk-group-label-bar::chunk {
+    background-color: rgba(61, 135, 255, 0.3);
+    border-radius: 4px;
+}
+
+.disk-group-label {
+    font-size: 11px;
+}
+
+.disk-group-label-size {
+    font-size: 11px;
+    color: var(--on-surface-variant);
+}
+
+/* ===================================================================
+   Language Widget Styles - Wiki Compliant
+   =================================================================== */
+
+/* Language Menu */
+.language-menu {
+    background-color: rgba(var(--surface-rgb), 0.4);
+    min-width: 300px;
+}
+
+.language-menu .header {
+    font-family: "JetBrainsMono NFP";
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    padding: 12px;
+    background-color: rgba(var(--surface-rgb), 0.6);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.language-menu .footer {
+    font-family: "JetBrainsMono NFP";
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px;
+    margin-top: 2px;
+    color: #9399b2;
+    background-color: rgba(var(--surface-rgb), 0.6);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.language-menu .footer:hover {
+    background-color: rgba(36, 36, 51, 0.6);
+    color: #fff;
+}
+
+.language-menu .language-item {
+    padding: 6px 12px;
+    margin: 2px 4px;
+}
+
+.language-menu .language-item.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.language-menu .language-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.language-menu .language-item.active:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+.language-menu .language-item .code {
+    font-weight: 900;
+    font-size: 14px;
+    min-width: 40px;
+    text-transform: uppercase;
+}
+
+.language-menu .language-item .icon {
+    font-size: 16px;
+    margin-right: 8px;
+    color: #fff;
+}
+
+.language-menu .language-item .name {
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+    font-size: 14px;
+}
+
+.language-menu .language-item .layout {
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+    font-size: 12px;
+}
+
+/* ===================================================================
+   Traffic Widget Styles - Wiki Compliant
+   =================================================================== */
+
+.traffic-widget {
+    padding: 0 6px;
+}
+
+.traffic-widget .icon {
+    font-family: "Segoe Fluent Icons";
+    color: var(--on-surface);
+    font-size: 14px;
+    margin: 1px 2px 0 0;
+}
+
+/* Offline state */
+.traffic-widget .label.offline {
+    color: #f38ba8;
+}
+
+.traffic-widget .icon.offline {
+    color: #f38ba8;
+}
+
+/* Traffic Menu Popup */
+.traffic-menu {
+    background-color: rgba(var(--surface-rgb), 0.55);
+    min-width: 280px;
+}
+
+.traffic-menu .header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.traffic-menu .header .title {
+    padding: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+    color: #ffffff;
+}
+
+.traffic-menu .header .reset-button {
+    font-size: 11px;
+    padding: 4px 8px;
+    margin-right: 8px;
+    font-family: "JetBrainsMono NFP";
+    border-radius: 4px;
+    font-weight: 600;
+    background-color: transparent;
+    border: none;
+}
+
+.traffic-menu .reset-button:hover {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.traffic-menu .reset-button:pressed {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Speed column styles */
+.traffic-menu .download-speed,
+.traffic-menu .upload-speed {
+    background-color: transparent;
+    padding: 4px 10px;
+    margin-right: 12px;
+    margin-left: 12px;
+    margin-top: 16px;
+    margin-bottom: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.traffic-menu .download-speed {
+    margin-left: 12px;
+    margin-right: 12px;
+}
+
+.traffic-menu .speed-separator {
+    max-width: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    margin: 32px 0 16px 0;
+}
+
+.traffic-menu .upload-speed-value,
+.traffic-menu .download-speed-value {
+    font-size: 24px;
+    font-weight: 900;
+    font-family: "JetBrainsMono NFP";
+    color: #bcc2c5;
+}
+
+.traffic-menu .upload-speed-unit,
+.traffic-menu .download-speed-unit {
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    padding-top: 4px;
+}
+
+.traffic-menu .upload-speed-placeholder,
+.traffic-menu .download-speed-placeholder {
+    color: var(--on-surface-variant);
+    font-size: 11px;
+    font-family: "JetBrainsMono NFP";
+    padding: 0 0 4px 0;
+}
+
+/* Section and data styles */
+.traffic-menu .section-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--on-surface-variant);
+    margin-bottom: 4px;
+    font-family: "JetBrainsMono NFP";
+}
+
+.traffic-menu .session-section,
+.traffic-menu .today-section,
+.traffic-menu .alltime-section {
+    margin: 8px 8px 0 8px;
+    padding: 0 10px 10px 10px;
+    background-color: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.traffic-menu .data-text {
+    font-size: 13px;
+    color: #afb5cc;
+    padding: 2px 0;
+    font-family: "JetBrainsMono NFP";
+}
+
+.traffic-menu .data-value {
+    font-weight: 600;
+    font-size: 13px;
+    font-family: "JetBrainsMono NFP";
+    padding: 2px 0;
+}
+
+/* Interface and Internet info styles */
+.traffic-menu .interface-info,
+.traffic-menu .internet-info {
+    font-size: 12px;
+    color: var(--on-surface-variant);
+    padding: 8px 0;
+    font-family: "JetBrainsMono NFP";
+}
+
+.traffic-menu .internet-info {
+    background-color: rgba(68, 68, 68, 0.1);
+}
+
+.traffic-menu .internet-info.connected {
+    background-color: rgba(166, 227, 161, 0.096);
+    color: #a6e3a1;
+}
+
+.traffic-menu .internet-info.disconnected {
+    background-color: rgba(243, 139, 168, 0.1);
+    color: #f38ba8;
+}
+
+/* ===================================================================
+   Bluetooth Widget Styles - Wiki Compliant
+   =================================================================== */
+
+.bluetooth-widget {
+    padding: 0 4px;
+}
+
+.bluetooth-widget .icon {
+    font-family: "Segoe Fluent Icons";
+    color: var(--accent);
+    margin: 1px 2px 0 0;
+    font-size: 14px;
+}
+
+.bluetooth-widget .icon.bt-off,
+.bluetooth-widget .label.bt-off {
+    color: var(--on-surface-variant);
+}
+
+.bluetooth-widget .icon.bt-on,
+.bluetooth-widget .label.bt-on {
+    color: var(--accent);
+}
+
+.bluetooth-widget .icon.bt-connected,
+.bluetooth-widget .label.bt-connected {
+    color: #a6e3a1;
+}
+
+/* Popup menu */
+.bluetooth-menu {
+    background: rgba(var(--surface-rgb), 0.55);
+    min-width: 320px;
+    min-height: 420px;
+}
+
+.bluetooth-menu .header {
+    padding: 12px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-bottom: 1px solid rgba(88, 91, 112, 0.3);
+}
+
+.bluetooth-menu .header .title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+}
+
+.bluetooth-menu .header .power-button {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: none;
+    border-radius: 4px;
+    color: var(--on-surface);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 14px;
+    margin-left: 8px;
+    font-family: "JetBrainsMono NFP";
+}
+
+.bluetooth-menu .header .power-button:checked {
+    background-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.bluetooth-menu .progress-bar {
+    min-height: 2px;
+    max-height: 2px;
+    color: var(--accent);
+}
+
+.bluetooth-menu .error-message {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 0;
+    background-color: #92242d;
+    color: #f38ba8;
+}
+
+.bluetooth-menu .section-title {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 12px 4px;
+    color: var(--on-surface-variant);
+    font-family: "JetBrainsMono NFP";
+}
+
+.bluetooth-menu .bluetooth-item {
+    min-height: 44px;
+    padding: 6px 12px;
+    margin: 2px 4px;
+    border-radius: 6px;
+}
+
+.bluetooth-menu .bluetooth-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.bluetooth-menu .bluetooth-item.active {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.bluetooth-menu .bluetooth-item .icon {
+    font-family: "Segoe Fluent Icons";
+    font-size: 18px;
+    margin-right: 12px;
+    min-width: 28px;
+    font-weight: 400;
+    color: var(--accent);
+}
+
+.bluetooth-menu .bluetooth-item .name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+}
+
+.bluetooth-menu .bluetooth-item .status {
+    font-size: 12px;
+    color: var(--on-surface-variant);
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+}
+
+.bluetooth-menu .bluetooth-item .battery {
+    font-size: 13px;
+    font-weight: 600;
+    padding-right: 6px;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+}
+
+.bluetooth-menu .bluetooth-item .battery-icon {
+    font-size: 18px;
+    font-weight: 400;
+    font-family: "Segoe Fluent Icons";
+    color: #a6e3a1;
+}
+
+.bluetooth-menu .bluetooth-item .connect {
+    background-color: rgba(255, 255, 255, 0.12);
+    padding: 4px 12px;
+    border-radius: 4px;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+}
+
+.bluetooth-menu .bluetooth-item .connect:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.bluetooth-menu .footer {
+    padding: 8px 12px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(88, 91, 112, 0.3);
+}
+
+.bluetooth-menu .footer .settings-button {
+    background-color: transparent;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+}
+
+.bluetooth-menu .footer .scan-icon {
+    font-family: "Segoe Fluent Icons";
+    background-color: transparent;
+    border: none;
+    font-weight: 400;
+    min-width: 28px;
+    min-height: 28px;
+    color: var(--on-surface);
+    border-radius: 4px;
+}
+
+.bluetooth-menu .footer .scan-icon:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===================================================================
+   Control Center Widget Styles - Wiki Compliant
+   =================================================================== */
+
+.control-center-widget .icon,
+.control-center-widget .label {
+    font-family: "Segoe Fluent Icons";
+    color: var(--on-surface);
+    margin: 1px 2px 0 0;
+    font-size: 14px;
+}
+
+/* Popup window */
+.control-center-menu {
+    background: rgba(var(--surface-rgb), 0.55);
+    min-width: 360px;
+}
+
+.control-center-menu .section {
+    background: rgba(255, 255, 255, 0);
+    margin: 0;
+    padding: 16px 12px;
+    border-bottom: 1px solid rgba(88, 91, 112, 0.3);
+}
+
+.control-center-menu .section.system-controls {
+    padding: 12px 16px 0 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0);
+}
+
+.control-center-menu .section.sliders {
+    padding: 16px;
+}
+
+.control-center-menu .section.media,
+.control-center-menu .section.power {
+    border-bottom: 1px solid rgba(255, 255, 255, 0);
+}
+
+/* Shared Segoe Fluent Icons */
+.control-center-menu .section.system-controls .button,
+.control-center-menu .section.quick-actions .button .icon,
+.control-center-menu .section.sliders .slider .icon,
+.control-center-menu .section.sliders .slider .source-selector,
+.control-center-menu .section.power .plan-name .icon,
+.control-center-menu .section.power .mode-name .icon,
+.control-center-menu .section.media .button {
+    font-family: "Segoe Fluent Icons";
+    font-weight: 400;
+}
+
+.control-center-menu .section.quick-actions .button .icon,
+.control-center-menu .section.system-controls .button,
+.control-center-menu .section.sliders .slider .source-selector,
+.control-center-menu .section.power .plan-name,
+.control-center-menu .section.power .mode-name,
+.control-center-menu .section.media .button {
+    transition: background-color 0.08s, opacity 0.08s;
+    opacity: 1;
+}
+
+.control-center-menu .section.system-controls .button:clicked,
+.control-center-menu .section.system-controls .button:pressed,
+.control-center-menu .section.quick-actions .button .icon:clicked,
+.control-center-menu .section.quick-actions .button .icon:pressed,
+.control-center-menu .section.sliders .slider .source-selector:clicked,
+.control-center-menu .section.sliders .slider .source-selector:pressed,
+.control-center-menu .section.power .plan-name:clicked,
+.control-center-menu .section.power .plan-name:pressed,
+.control-center-menu .section.power .mode-name:clicked,
+.control-center-menu .section.power .mode-name:pressed,
+.control-center-menu .section.media .button:clicked,
+.control-center-menu .section.media .button:pressed {
+    opacity: 0.5;
+}
+
+.control-center-menu .section.quick-actions .button.disabled .title,
+.control-center-menu .section.quick-actions .button.disabled .icon,
+.control-center-menu .section.sliders .slider.disabled,
+.control-center-menu .section.media .button.disabled,
+.control-center-menu .section.media .button.disabled:hover {
+    opacity: 0.5;
+}
+
+/* System controls */
+.control-center-menu .section.system-controls .button {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    min-height: 32px;
+    max-height: 32px;
+    min-width: 32px;
+    max-width: 32px;
+    font-size: 14px;
+    color: var(--on-surface);
+}
+
+.control-center-menu .section.system-controls .button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Quick actions */
+.control-center-menu .section.quick-actions .button {
+    margin: 0 4px;
+    cursor: pointer;
+}
+
+.control-center-menu .section.quick-actions .button .icon {
+    font-size: 16px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(88, 91, 112, 0.3);
+    min-height: 48px;
+    border-radius: 6px;
+    color: var(--on-surface);
+}
+
+.control-center-menu .section.quick-actions .button .icon:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.control-center-menu .section.quick-actions .button.active .icon {
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--on-accent);
+}
+
+.control-center-menu .section.quick-actions .button.active .icon:hover {
+    background-color: var(--accent);
+    border: 1px solid var(--accent);
+    color: var(--on-accent);
+}
+
+.control-center-menu .section.quick-actions .button .title {
+    font-size: 12px;
+    margin: 4px 0 8px 0;
+    padding: 0;
+    font-weight: 600;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+}
+
+/* Sliders */
+.control-center-menu .section.sliders .slider {
+    background: transparent;
+    border: none;
+    min-height: 34px;
+    margin: 0 4px 0 4px;
+}
+
+.control-center-menu .section.sliders .slider .icon {
+    font-size: 16px;
+    color: var(--on-surface);
+    min-width: 36px;
+}
+
+.control-center-menu .section.sliders .slider .value {
+    min-width: 36px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+}
+
+.control-center-menu .section.sliders .slider .source-selector {
+    font-size: 12px;
+    color: var(--on-surface-variant);
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0);
+    margin-left: 4px;
+}
+
+.control-center-menu .section.sliders .slider .source-selector:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.control-center-menu .section.sliders .slider .slider-control::groove {
+    background: rgba(255, 255, 255, 0.1);
+    height: 3px;
+    border-radius: 2px;
+}
+
+.control-center-menu .section.sliders .slider .slider-control::sub-page {
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+/* Power plan / power mode */
+.control-center-menu .section.power .plan-name,
+.control-center-menu .section.power .mode-name {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(88, 91, 112, 0.3);
+    border-radius: 6px;
+    min-height: 36px;
+    margin: 0 4px;
+    padding: 6px 10px;
+    cursor: pointer;
+}
+
+.control-center-menu .section.power .plan-name:hover,
+.control-center-menu .section.power .mode-name:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.control-center-menu .section.power .mode-name.disabled,
+.control-center-menu .section.power .mode-name.disabled:hover {
+    opacity: 0.5;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.control-center-menu .section.power .plan-name .title,
+.control-center-menu .section.power .mode-name .title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--on-surface-variant);
+}
+
+.control-center-menu .section.power .plan-name .subtext,
+.control-center-menu .section.power .mode-name .subtext {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--on-surface);
+}
+
+.control-center-menu .section.power .plan-name .icon,
+.control-center-menu .section.power .mode-name .icon {
+    color: var(--on-surface-variant);
+    font-size: 14px;
+}
+
+/* Media */
+.control-center-menu .section.media {
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 12px;
+    border-top: 1px solid rgba(88, 91, 112, 0.3);
+}
+
+.control-center-menu .section.media .track-info {
+    padding-left: 8px;
+}
+
+.control-center-menu .section.media .title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--on-surface);
+}
+
+.control-center-menu .section.media .subtext {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--on-surface-variant);
+}
+
+.control-center-menu .section.media .button {
+    font-size: 14px;
+    background-color: rgba(255, 255, 255, 0);
+    min-width: 32px;
+    min-height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+    border-radius: 6px;
+    margin: 0 0 0 4px;
+    color: var(--on-surface);
+}
+
+.control-center-menu .section.media .button:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+.control-center-menu .section.media .button.disabled,
+.control-center-menu .section.media .button.disabled:hover {
+    background-color: rgba(255, 255, 255, 0);
+}
+
+/* Context menu (power plan / power mode dropdowns) inherits the global
+   .context-menu rules in styles.css; only scope overrides here if needed. */
+
+/* ===================================================================
+   Notifications Widget Styles - Wiki Compliant
+   =================================================================== */
+
+.notification-widget {
+    padding: 0;
+}
+
+.notification-widget .widget-container {
+    background-color: rgba(var(--surface-rgb), 0.75);
+    margin: 3px 0;
+    padding: 0 6px;
+    border-radius: 12px;
+    border: 1px solid #45475a;
+}
+
+.notification-widget .icon {
+    font-family: "Segoe Fluent Icons";
+    color: var(--on-surface);
+    font-size: 14px;
+    margin: 1px 2px 0 0;
+}
+
+.notification-widget .icon.new-notification,
+.traffic-widget .widget-container .label {
+    color: var(--on-surface);
+}
+
+.notification-widget .label.new-notification {
+    color: var(--on-surface);
+}
+
+/* ===================================================================
+   Power Menu Widget Styles - Wiki Compliant (Compact Popup Mode)
+   =================================================================== */
+
+.power-menu-widget .label {
+    font-family: "Segoe Fluent Icons";
+    color: #f38ba8;
+    font-size: 14px;
+    margin: 1px 2px 0 0;
+    padding-right: 4px;
+}
+
+.power-menu-compact {
+    min-width: 260px;
+    background-color: rgba(var(--surface-rgb), 0.55);
+}
+
+.power-menu-compact .profile-info {
+    padding: 16px 16px 20px 16px;
+}
+
+.power-menu-compact .profile-info .profile-username {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+    margin-top: 4px;
+}
+
+.power-menu-compact .profile-info .profile-account-type {
+    font-size: 12px;
+    color: var(--on-accent);
+    font-weight: 600;
+    margin-top: 8px;
+    font-family: "JetBrainsMono NFP";
+    background-color: var(--accent);
+    padding: 2px 6px;
+    border-radius: 6px;
+}
+
+.power-menu-compact .profile-info .profile-email {
+    font-size: 13px;
+    color: rgba(var(--on-surface-rgb), 0.6);
+    margin-top: 2px;
+    font-family: "JetBrainsMono NFP";
+}
+
+.power-menu-compact .manage-accounts {
+    font-size: 12px;
+    background-color: rgba(255, 255, 255, 0.08);
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    padding: 2px 8px;
+    margin-top: 16px;
+    border-radius: 6px;
+    border: 1px solid rgba(88, 91, 112, 0.3);
+}
+
+.power-menu-compact .manage-accounts:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.power-menu-compact .buttons {
+    background-color: rgba(255, 255, 255, 0.05);
+    margin: 0 12px 12px 12px;
+    border-radius: 8px;
+}
+
+.power-menu-compact .button {
+    padding: 8px 16px;
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+}
+
+.power-menu-compact .button.hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.power-menu-compact .button.lock.hover {
+    border-top-right-radius: 8px;
+    border-top-left-radius: 8px;
+}
+
+.power-menu-compact .button.shutdown.hover {
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+}
+
+.power-menu-compact .button .icon {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.4);
+    padding-right: 10px;
+    min-width: 20px;
+}
+
+.power-menu-compact .button .label {
+    font-size: 13px;
+    font-weight: 600;
+    font-family: "JetBrainsMono NFP";
+    color: #a6adc8;
+}
+
+.power-menu-compact .icon.hover,
+.power-menu-compact .label.hover {
+    color: var(--on-surface);
+}
+
+/* ===================================================================
+   Taskbar Widget Styles - Wiki Compliant
+   (running apps)
+   =================================================================== */
+
+.taskbar-widget .app-container {
+    margin: 4px 2px;
+    border-radius: 4px;
+    padding: 0 4px;
+}
+
+/* focused app */
+.taskbar-widget .app-container.foreground {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* window flashing for attention */
+.taskbar-widget .app-container.flashing {
+    background-color: rgba(255, 106, 106, 0.63);
+}
+
+/* running, not focused */
+.taskbar-widget .app-container.running {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.taskbar-widget .app-container:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.taskbar-widget .app-container .app-title {
+    padding-left: 4px;
+}
+
+/* preview popup */
+.taskbar-preview {
+    border-radius: 8px;
+    background-color: #2b2c2d;
+}
+
+.taskbar-preview.flashing {
+    background-color: #7f434a;
+}
+
+.taskbar-preview .header {
+    padding-bottom: 12px;
+    padding-top: 4px;
+}
+
+.taskbar-preview .header .title {
+    color: #d6d6d6;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.taskbar-preview .close-button {
+    color: #999;
+    font-size: 20px;
+    background-color: transparent;
+    border: none;
+    min-width: 20px;
+    border-radius: 4px;
+    min-height: 20px;
+}
+
+.taskbar-preview .close-button:hover {
+    color: rgb(255, 255, 255);
+    background-color: rgb(226, 0, 0);
+}
+
+/* ===================================================================
+   CSS Variables
+   =================================================================== */
+:root {
+    --blue: #74b0ff; /* unused; --accent from accent.css is used */
+    --mauve: #cba6f7;
+    --red: #f38ba8;
+    --yellow: #f9e2af;
+    --lavender: #b4befe;
+    --status-low: #a6e3a1;
+    --status-medium: #f9e2af;
+    --status-high: #fab387;
+    --status-critical: #f38ba8;
+}
+
+/* ===================================================================
+   Global Base Styles
+   =================================================================== */
+* {
+    font-size: 13px;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+    font-weight: 600;
+}
+
+.yasb-bar {
+    background-color: rgba(var(--surface-rgb), 0.92);
+    border-radius: 12px;
+    border: 1px solid var(--surface-high);
+}
+
+/* Dark mode bar */
+.dark.yasb-bar {
+    background-color: rgba(var(--surface-rgb), 0.92);
+    border-color: var(--surface-high);
+}
+
+/* Light mode bar */
+.light.yasb-bar {
+    background-color: rgba(235, 235, 245, 0.9);
+    border-color: rgba(188, 192, 204, 0.85);
+}
+
+.light * {
+    color: #313244;
+}
+
+/* ===================================================================
+   Widget Container Animation (Wiki Recommended)
+   =================================================================== */
+.widget-container {
+    opacity: 1.0;
+    transition: opacity 80ms;
+    padding: 0 4px;
+}
+
+.widget-container:clicked,
+.widget-container:pressed {
+    opacity: 0.5;
+}
+
+/* ===================================================================
+   Tooltip
+   =================================================================== */
+.tooltip {
+    background-color: rgba(var(--surface-rgb), 0.95);
+    border: 1px solid #45475a;
+    border-radius: 4px;
+    color: var(--on-surface);
+    padding: 6px 12px;
+    font-size: 12px;
+    font-family: "JetBrainsMono NFP";
+    font-weight: 400;
+}
+
+/* ===================================================================
+   Context Menu
+   =================================================================== */
+.context-menu,
+.context-menu .menu-checkbox {
+    background-color: rgba(24, 24, 37, 0.95);
+    border: none;
+    padding: 4px 0;
+    font-family: "JetBrainsMono NFP";
+    font-size: 12px;
+    color: var(--on-surface);
+}
+
+.context-menu::item,
+.context-menu .menu-checkbox {
+    background-color: transparent;
+    padding: 6px 12px;
+    margin: 2px 6px;
+    border-radius: 6px;
+    min-width: 100px;
+}
+
+.context-menu::item:selected,
+.context-menu .menu-checkbox:hover {
+    background-color: rgba(88, 91, 112, 0.5);
+    color: #ffffff;
+}
+
+.context-menu::separator {
+    height: 1px;
+    background-color: rgba(88, 91, 112, 0.3);
+    margin: 4px 8px;
+}
+
+.context-menu::item:disabled {
+    color: #585b70;
+    background-color: transparent;
+}
+
+.context-menu .menu-checkbox .checkbox {
+    border: none;
+    padding: 8px 16px;
+    font-size: 12px;
+    margin: 0;
+    color: var(--on-surface);
+    font-family: "JetBrainsMono NFP";
+}
+
+.context-menu .menu-checkbox .checkbox:unchecked {
+    color: #6c7086;
+}
+
+.context-menu .menu-checkbox .checkbox::indicator {
+    width: 12px;
+    height: 12px;
+    margin-left: 0;
+    margin-right: 8px;
+}
+
+.context-menu .menu-checkbox .checkbox::indicator:unchecked {
+    background: #444444;
+    border-radius: 2px;
+}
+
+.context-menu .menu-checkbox .checkbox::indicator:checked {
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+/* ===================================================================
+   Right Bar Widgets Alignment - Vertical Center
+   =================================================================== */
+.control-center-widget .icon,
+.notification-widget .icon,
+.traffic-widget .icon,
+.bluetooth-widget .icon {
+    qproperty-alignment: 'AlignVCenter | AlignCenter';
+}
+
+.control-center-widget .label,
+.notification-widget .label,
+.traffic-widget .label,
+.bluetooth-widget .label {
+    qproperty-alignment: 'AlignVCenter | AlignLeft';
+}
+
+/* ===================================================================
+   Icons in the bar follow the wallpaper (--accent-icon from accent.css).
+   Menus and popups are separate windows and keep their colors; state colors (.icon.xxx) stay as they are.
+   =================================================================== */
+.yasb-bar .icon,
+.memory-widget .widget-container .icon,
+.cpu-widget .widget-container .icon,
+.systray .unpinned-visibility-btn,
+.bluetooth-widget .label.bt-on,
+.notification-widget .icon.new-notification,
+.traffic-widget .widget-container .label {
+    color: var(--accent-icon);
+}
