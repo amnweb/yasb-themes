@@ -1,0 +1,1743 @@
+/* ============================================================
+   YASB stylesheet — Dark Purple
+   One palette, semantic variables, no hard-coded colors below.
+   ============================================================ */
+:root {
+    /* Fonts */
+    --font-name-primary: "Outfit", "JetBrainsMono NFP", "Vazirmatn", "Segoe UI";
+    --font-name-secondary: "Outfit", "JetBrainsMono NFP";
+    --font-name-icons: "Segoe Fluent Icons";
+
+    /* Typography */
+    --text-small: 12px;
+    --text-normal: 14px;
+    --text-lg: 16px;
+    --text-xl: 18px;
+    --text-2xl: 24px;
+    --text-3xl: 30px;
+    --text-5xl: 48px;
+    --text-6xl: 64px;
+    --font-normal: 400;
+    --font-bold: 600;
+    --font-bold-xl: 900;
+
+    /* Purple scale — the widget/icon colors */
+    --purple-900: #1a1229;
+    --purple-800: #271b3f;
+    --purple-700: #382a58;
+    --purple-600: #524080;
+    --purple-500: #7159b3;
+    --purple-400: #9379d3;
+    --purple-300: #b39ee8;
+    --purple-200: #cfc0f2;
+    --purple-100: #e7deff;
+
+    /* Status colors — semantic only (errors, connectivity, alerts) */
+    --red: #d65d7e;
+    --green: #5eab84;
+    --yellow: #d4a24e;
+
+    /* Neutrals — near-black violet surfaces */
+    --text: #d6cfee;
+    --subtext1: #b3a9d6;
+    --subtext0: #8f84b8;
+    --overlay2: #7a70a3;
+    --overlay1: #675e8c;
+    --overlay0: #544c74;
+    --surface2: #332855;
+    --surface1: #271e42;
+    --surface0: #1c1631;
+    --base: #131019;
+    --mantle: #0e0b15;
+    --crust: #08060e;
+
+    /* Semantic aliases */
+    --text-primary: var(--text);
+    --text-secondary: var(--subtext0);
+    --accent: var(--purple-400);
+    --bg-primary: rgba(20, 16, 32, 0.94);
+    /* Translucent panel for menus/popups (pair with blur: true in config) */
+    --bg-panel: rgba(26, 19, 48, 0.55);
+    /* Systray popup box — translucent with the faintest lavender cast */
+    --bg-systray-menu: rgba(31, 24, 56, 0.45);
+    --bg-secondary: var(--crust);
+    --bg-hover-primary: rgba(190, 180, 230, 0.08);
+    --bg-hover-secondary: rgba(190, 180, 230, 0.05);
+    --bg-hover-third: rgba(190, 180, 230, 0.13);
+    --border: rgba(55, 46, 82, 0.65);
+    --bg-green-tint: rgba(94, 171, 132, 0.14);
+    --bg-red-tint: rgba(214, 93, 126, 0.14);
+    --bg-yellow-tint: rgba(212, 162, 78, 0.12);
+
+    /* Layout */
+    --radius-normal: 8px;
+    /* Popup surface radius. Windows 11 clips every blur window with
+       DWMWCP_ROUND (8px), so matching it makes the painted panel edge land
+       exactly on the blur corner instead of leaving a square sliver of the
+       blur panel showing through. */
+    --radius-popup: 8px;
+    --radius-xl: 20px;
+    --padding-normal: 0 8px;
+    --margin-small: 2px 0;
+    --margin-normal: 8px;
+    --margin-lg: 12px;
+    --padding-label: 0px 2px 2px 2px;
+    --padding-menu: 12px 84px 12px 14px;
+    --padding-button: 4px 8px;
+    --margin-widget: 4px 0;
+    --padding-tooltip: 12px 24px;
+}
+
+* {
+    font-size: var(--text-normal);
+    color: var(--text-primary);
+    font-weight: var(--font-bold);
+    font-family: var(--font-name-primary);
+    margin: 0;
+    padding: 0;
+}
+
+.yasb-bar {
+    padding: var(--padding-normal);
+    margin: 0;
+    /* Liquid-glass acrylic: desaturated violet edges over a near-black core */
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 rgba(12, 9, 22, 0.68),
+        stop:0.35 rgba(6, 5, 12, 0.50),
+        stop:0.65 rgba(6, 5, 12, 0.50),
+        stop:1 rgba(12, 9, 22, 0.68));
+    border-bottom: 1px solid rgba(207, 192, 242, 0.07);
+}
+.widget {
+    padding: var(--padding-normal);
+    margin: var(--margin-widget);
+    border-radius: var(--radius-normal);
+}
+.widget .label {
+    padding: var(--padding-label);
+    font-family: var(--font-name-primary);
+}
+.icon {
+    font-size: var(--text-xl);
+    color: var(--purple-300);
+}
+
+/* ---------------------------------------------------------------
+   Pill surfaces — two families, one vertical geometry.
+   A 4px top/bottom margin in a 40px bar = the same 32px painted
+   height everywhere, so no pill can drift taller than another.
+   --------------------------------------------------------------- */
+.media-widget,
+.audio-visualizer-widget {
+    margin-top: 4px;
+    margin-bottom: 4px;
+    border-radius: 14px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(58, 45, 94, 0.58),
+        stop:0.55 rgba(33, 25, 56, 0.46),
+        stop:1 rgba(17, 12, 32, 0.52));
+    border: 1px solid rgba(207, 192, 242, 0.12);
+    border-top: 1px solid rgba(231, 222, 255, 0.18);
+}
+/* The two data capsules (CPU/RAM/GPU pill and the network pill) share one
+   surface rule. Both selectors point at the same element in the widget tree
+   (the widget frame), so margin, border and padding boxes are identical and
+   the two pills cannot diverge in height. */
+.grouped-widgets,
+.traffic-widget {
+    margin-top: 4px;
+    margin-bottom: 4px;
+    border-radius: 11px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(17, 13, 30, 0.86),
+        stop:1 rgba(8, 6, 16, 0.80));
+    border: 1px solid rgba(207, 192, 242, 0.15);
+    border-top: 1px solid rgba(231, 222, 255, 0.09);
+}
+
+/* Menus — liquid glass (bar, control center, device selectors) */
+.context-menu {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(38, 28, 62, 0.58),
+        stop:1 rgba(16, 12, 30, 0.54));
+    border: 1px solid rgba(207, 192, 242, 0.15);
+    border-radius: var(--radius-popup);
+    padding: 6px;
+    color: var(--text);
+    font-family: var(--font-name-primary);
+    font-size: 13px;
+}
+.context-menu::item {
+    background-color: transparent;
+    color: var(--text);
+    padding: 7px 14px;
+    margin: 1px 4px;
+    border-radius: 8px;
+}
+.context-menu::item:selected {
+    background-color: rgba(147, 121, 211, 0.22);
+    color: var(--purple-200);
+}
+.context-menu::item:disabled {
+    color: var(--overlay2);
+    background-color: transparent;
+}
+.context-menu::separator {
+    height: 1px;
+    background-color: rgba(207, 192, 242, 0.10);
+    margin: 6px 10px;
+}
+.context-menu::indicator:checked {
+    width: 4px;
+    height: 12px;
+    margin-left: 2px;
+    background-color: var(--purple-400);
+    border-radius: 2px;
+}
+.context-menu::indicator:unchecked {
+    width: 4px;
+    height: 12px;
+    margin-left: 2px;
+    background-color: transparent;
+}
+.context-menu::right-arrow {
+    width: 8px;
+    height: 8px;
+    padding-right: 10px;
+}
+
+/* Motion — shared hover/press feedback */
+.widget-container,
+.home-menu .menu-item,
+.audio-container .device,
+.language-menu .language-item,
+.language-menu .footer,
+.traffic-menu .reset-button,
+.systray .button,
+.systray .unpinned-visibility-btn,
+.taskbar-widget .app-container,
+.komorebi-workspaces .ws-btn,
+.media-widget .btn,
+.media-menu .btn,
+.power-menu-popup .button,
+.open-meteo-card-day,
+.grouped-widgets .grouper-button {
+    transition:
+        background-color 150ms ease-out,
+        color 150ms ease-out,
+        border-color 150ms ease-out,
+        opacity 100ms ease-out;
+}
+/* Keep widgets fully opaque after activation; feedback is colour-based only.
+   A lingering :pressed opacity used to leave clicked icons grey and dimmed. */
+.widget-container,
+.widget-container:pressed,
+.widget-container:clicked {
+    opacity: 1;
+}
+/* Tooltip */
+.tooltip {
+    margin-top: var(--margin-small);
+    padding: var(--padding-tooltip);
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-normal);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    font-size: var(--text-normal);
+    font-weight: var(--font-bold);
+}
+
+/* Global styles for Progress Circle */
+.progress-circle {
+    padding-right: 4px;
+}
+
+/* Home */
+.home-widget .icon {
+    font-size: var(--text-lg);
+    color: var(--purple-300);
+}
+.home-widget:hover {
+    background-color: var(--bg-hover-primary);
+}
+.home-menu {
+    background-color: var(--bg-panel);
+    border-radius: var(--radius-popup);
+}
+.home-menu .menu-item {
+    padding: var(--padding-menu);
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+}
+.home-menu .menu-item:hover {
+    background-color: var(--bg-hover-primary);
+}
+.home-menu .separator {
+    max-height: 1px;
+    background-color: var(--border);
+}
+
+/* OpenMeteo */
+.open-meteo-widget .icon {
+    margin: 0 2px 0 0;
+    font-size: 14px;
+    color: var(--purple-300);
+}
+.open-meteo-widget .icon.sunnyDay {
+    color: var(--purple-300);
+}
+.open-meteo-widget .icon.clearNight {
+    font-size: var(--text-xl);
+    color: var(--purple-400);
+}
+
+/* OpenMeteo Card */
+.open-meteo-card {
+    background-color: var(--bg-panel);
+    border-radius: var(--radius-popup);
+}
+.open-meteo-card-today .label {
+    font-size: 13px;
+    font-weight: 600;
+}
+.open-meteo-card-today .label.location {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+}
+.open-meteo-card-today .label.sunrisesunset,
+.open-meteo-card-today .label.sunrisesunset-icon {
+    color: var(--purple-200);
+}
+.open-meteo-card-day {
+    border-radius: 6px;
+    background-color: rgba(39, 30, 66, 0.35);
+    border: 1px solid transparent;
+}
+.open-meteo-card-day .label {
+    font-size: 13px;
+}
+.open-meteo-card-day .day-name {
+    color: var(--text-secondary);
+}
+.open-meteo-card-day .day-temp-max {
+    color: var(--text);
+}
+.open-meteo-card-day .day-temp-min {
+    color: var(--text-secondary);
+}
+.open-meteo-card-day.active {
+    background-color: rgba(59, 40, 104, 0.55);
+    border: 1px solid var(--purple-600);
+}
+.open-meteo-card-day:hover {
+    background-color: rgba(59, 40, 104, 0.55);
+}
+.open-meteo-card .hourly-container {
+    border: none;
+    background-color: transparent;
+    min-height: 150px;
+}
+.open-meteo-card .hourly-data {
+    background-color: var(--purple-500); /* <- Curve color */
+    font-size: 11px;
+    font-weight: bold;
+}
+.open-meteo-card .hourly-data.temperature {
+    background-color: var(--purple-500);
+}
+.open-meteo-card .hourly-data.rain {
+    background-color: #6f8fd0;
+}
+.open-meteo-card .hourly-data.snow {
+    background-color: var(--purple-200);
+}
+.open-meteo-card .hourly-data-button {
+    color: var(--text-secondary);
+    border: 1px solid transparent;
+    border-radius: 4px;
+}
+.open-meteo-card .hourly-data-button.active {
+    color: var(--text);
+    background-color: var(--bg-hover-third);
+    border: 1px solid var(--border);
+}
+.open-meteo-card .search-head {
+    font-size: 18px;
+    font-weight: 600;
+    font-family: "Segoe UI", sans-serif;
+    color: var(--text);
+}
+.open-meteo-card .search-description {
+    font-size: 14px;
+    font-family: "Segoe UI", sans-serif;
+    color: var(--text-secondary);
+    padding-bottom: 8px;
+}
+.open-meteo-card .search-input {
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: rgba(19, 16, 25, 0.45);
+    color: var(--text);
+    font-family: "Segoe UI", sans-serif;
+    font-size: 14px;
+}
+.open-meteo-card .search-input:focus {
+    border: 1px solid var(--purple-500);
+    background-color: rgba(19, 16, 25, 0.65);
+}
+.open-meteo-card .search-results {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--text);
+    font-size: 13px;
+}
+.open-meteo-card .search-results::item {
+    padding: 6px;
+}
+.open-meteo-card .search-results::item:hover {
+    background-color: var(--bg-hover-primary);
+}
+.open-meteo-card .no-data-icon {
+    font-size: 88px;
+    color: var(--purple-400);
+}
+.open-meteo-card .no-data-text {
+    font-size: 16px;
+    color: var(--text-secondary);
+}
+
+/* Clock */
+.calendar {
+    background-color: var(--bg-panel);
+    border-radius: var(--radius-popup);
+}
+.calendar .calendar-table,
+.calendar .calendar-table::item {
+    background-color: transparent;
+    color: var(--text-secondary);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: var(--text-lg);
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+}
+.calendar .calendar-table::item:selected {
+    color: var(--text-primary);
+    background-color: var(--bg-hover-primary);
+    border-radius: var(--radius-normal);
+}
+.calendar .day-label,
+.calendar .month-label,
+.calendar .date-label,
+.calendar .week-label,
+.calendar .holiday-label {
+    font-family: var(--font-name-primary);
+    font-size: var(--text-lg);
+    min-width: 250px;
+    max-width: 300px;
+}
+.calendar .week-label,
+.calendar .holiday-label {
+    font-size: var(--text-normal);
+    font-weight: var(--font-bold);
+    color: var(--text-secondary);
+}
+.calendar .holiday-label {
+    color: var(--text-primary);
+    font-weight: var(--font-bold);
+}
+.calendar .month-label {
+    font-weight: normal;
+}
+.calendar .date-label {
+    font-size: 89px;
+    font-weight: var(--font-bold-xl);
+    margin-top: -12px;
+}
+.clock-widget .label {
+    color: var(--text-primary);
+}
+
+/* Volume — bar readout plus a glass slider popup */
+.volume-widget .icon {
+    font-size: 14px;
+    color: var(--purple-300);
+}
+.volume-widget .label {
+    color: var(--text-primary);
+}
+
+.audio-menu {
+    min-width: 250px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(38, 28, 63, 0.72),
+        stop:1 rgba(14, 10, 26, 0.68));
+    border: 1px solid rgba(207, 192, 242, 0.14);
+    border-top: 1px solid rgba(231, 222, 255, 0.20);
+    border-radius: var(--radius-popup);
+    padding: 6px;
+    color: var(--text-primary);
+    font-family: var(--font-name-primary);
+}
+.audio-menu .device {
+    padding: 8px 12px;
+    margin: 1px 2px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: left;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 8px;
+}
+.audio-menu .device:hover {
+    color: var(--text-primary);
+    background-color: rgba(147, 121, 211, 0.14);
+}
+.audio-menu .device.selected {
+    color: var(--purple-200);
+    background-color: rgba(147, 121, 211, 0.20);
+    border: 1px solid rgba(147, 121, 211, 0.34);
+}
+.audio-menu .audio-container,
+.audio-menu .system-volume-container,
+.audio-menu .apps-container,
+.audio-menu .app-volume {
+    background: transparent;
+}
+.audio-menu .system-volume-container {
+    padding: 8px 8px 6px 8px;
+}
+.audio-menu .volume-slider {
+    min-width: 210px;
+    height: 16px;
+}
+.audio-menu .volume-slider::groove:horizontal {
+    background: var(--surface1);
+    height: 6px;
+    border-radius: 3px;
+}
+.audio-menu .volume-slider::groove:horizontal:hover {
+    background: var(--surface2);
+}
+.audio-menu .volume-slider::sub-page:horizontal {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 var(--purple-500),
+        stop:1 var(--purple-300));
+    border-radius: 3px;
+}
+.audio-menu .volume-slider::add-page:horizontal {
+    background: transparent;
+}
+.audio-menu .volume-slider::handle:horizontal {
+    background: var(--purple-200);
+    width: 14px;
+    height: 14px;
+    margin: -4px 0;
+    border-radius: 7px;
+}
+.audio-menu .volume-slider::handle:horizontal:hover {
+    background: var(--text);
+}
+
+/* Power Menu */
+.uptime {
+    font-size: var(--text-xl);
+    margin-bottom: 45px;
+    color: var(--text-primary);
+    font-weight: var(--font-bold);
+}
+.power-menu-widget .label {
+    color: var(--purple-300);
+    font-size: 16px;
+}
+.power-menu-popup {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(34, 25, 56, 0.62),
+        stop:1 rgba(15, 11, 28, 0.58));
+    border: 1px solid rgba(207, 192, 242, 0.14);
+    border-radius: var(--radius-popup);
+}
+.power-menu-popup .button {
+    padding: 0;
+    width: 240px;
+    height: 120px;
+    border-radius: 12px;
+    background-color: rgba(207, 192, 242, 0.04);
+    font-family: var(--font-name-primary);
+    color: var(--text-primary);
+    border: 1px solid rgba(207, 192, 242, 0.10);
+    margin: var(--margin-normal);
+}
+.power-menu-popup .button.hover,
+.power-menu-popup .button:hover {
+    background-color: rgba(147, 121, 211, 0.16);
+    border: 1px solid rgba(207, 192, 242, 0.22);
+}
+.power-menu-popup .button .label {
+    margin-bottom: var(--margin-normal);
+    font-size: var(--text-lg);
+    font-weight: var(--font-bold);
+}
+.power-menu-popup .button .icon {
+    font-size: var(--text-5xl);
+    padding-top: var(--margin-normal);
+    color: var(--text-primary);
+}
+.power-menu-popup .button.cancel .icon,
+.power-menu-popup .button.cancel .label {
+    color: var(--green);
+}
+.power-menu-popup .button.shutdown .icon,
+.power-menu-popup .button.shutdown .label {
+    color: var(--red);
+}
+
+/* CPU */
+.cpu-widget .icon {
+    font-size: var(--text-normal);
+    padding-bottom: 1px;
+    padding-left: 8px;
+    color: var(--purple-400);
+}
+.cpu-widget .label {
+    color: var(--purple-300);
+    padding-top: 1px;
+    padding-left: 4px;
+    padding-right: 8px;
+    font-family: var(--font-name-secondary);
+}
+/* Alt (right-click) text matches the rest of the bar, not the icon purple */
+.cpu-widget .label.alt {
+    color: var(--text-primary);
+}
+
+/* Memory */
+.memory-widget .icon {
+    font-size: var(--text-normal);
+    padding-bottom: 1px;
+    padding-left: 8px;
+    color: var(--purple-400);
+}
+.memory-widget .label {
+    color: var(--purple-200);
+    padding-top: 1px;
+    padding-left: 4px;
+}
+.memory-widget .label.alt {
+    color: var(--text-primary);
+}
+
+/* GPU */
+.gpu-widget .icon {
+    font-size: 20px;
+    padding-bottom: 1px;
+    padding-left: 8px;
+    color: var(--purple-400);
+}
+.gpu-widget .label {
+    color: var(--purple-300);
+    padding-top: 1px;
+    padding-left: 4px;
+    padding-right: 8px;
+    font-family: var(--font-name-secondary);
+}
+.gpu-widget .label.alt {
+    color: var(--text-primary);
+}
+
+/* Usage popups — GPU, CPU, Memory */
+.gpu-popup,
+.cpu-popup,
+.memory-popup {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(34, 25, 56, 0.66),
+        stop:1 rgba(15, 11, 28, 0.62));
+    border: 1px solid rgba(207, 192, 242, 0.16);
+    border-radius: var(--radius-popup);
+    min-width: 380px;
+}
+.gpu-popup .header,
+.cpu-popup .header,
+.memory-popup .header {
+    background: transparent;
+    padding: 10px 14px;
+}
+.gpu-popup .header .text,
+.cpu-popup .header .text,
+.memory-popup .header .text {
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-name-primary);
+    color: var(--text);
+}
+.gpu-popup .header .pin-btn,
+.cpu-popup .header .pin-btn,
+.memory-popup .header .pin-btn {
+    font-family: var(--font-name-primary);
+    font-size: 13px;
+    background: transparent;
+    border: none;
+    padding: 6px;
+    border-radius: 6px;
+    color: var(--text-secondary);
+}
+.gpu-popup .header .pin-btn:hover,
+.cpu-popup .header .pin-btn:hover,
+.memory-popup .header .pin-btn:hover {
+    background-color: var(--bg-hover-primary);
+    color: var(--purple-200);
+}
+.gpu-popup .header .pin-btn.pinned,
+.cpu-popup .header .pin-btn.pinned,
+.memory-popup .header .pin-btn.pinned {
+    color: var(--purple-300);
+}
+.gpu-popup .graph-container,
+.cpu-popup .graph-container,
+.memory-popup .graph-container {
+    background: transparent;
+    min-height: 64px;
+}
+.gpu-popup .gpu-graph,
+.cpu-popup .cpu-graph,
+.memory-popup .memory-graph {
+    color: var(--purple-400);
+}
+.gpu-popup .gpu-graph-grid,
+.cpu-popup .cpu-graph-grid,
+.memory-popup .memory-graph-grid,
+.gpu-popup .gpu-temp-graph-grid {
+    color: rgba(147, 121, 211, 0.08);
+}
+.gpu-popup .gpu-temp-graph {
+    color: var(--purple-200);
+}
+.gpu-popup .graph-title,
+.cpu-popup .graph-title,
+.memory-popup .graph-title {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: var(--font-name-secondary);
+    padding: 0 0 4px 14px;
+    margin-top: 12px;
+}
+.gpu-popup .graph-title.first,
+.cpu-popup .graph-title.first,
+.memory-popup .graph-title.first {
+    margin-top: 0;
+}
+.gpu-popup .stats,
+.cpu-popup .stats,
+.memory-popup .stats {
+    background: transparent;
+    padding: 12px;
+}
+.gpu-popup .stats .stat-item,
+.cpu-popup .stats .stat-item,
+.memory-popup .stats .stat-item {
+    background-color: rgba(39, 30, 66, 0.35);
+    border: 1px solid rgba(207, 192, 242, 0.05);
+    border-radius: 8px;
+    padding: 8px 12px;
+    margin: 6px;
+}
+.gpu-popup .stats .stat-label,
+.cpu-popup .stats .stat-label,
+.memory-popup .stats .stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    font-family: var(--font-name-secondary);
+    font-weight: 400;
+    padding: 6px 4px 2px 4px;
+}
+.gpu-popup .stats .stat-value,
+.cpu-popup .stats .stat-value,
+.memory-popup .stats .stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    font-family: var(--font-name-secondary);
+    padding: 0 4px 10px 4px;
+}
+
+/* Traffic — one capsule: a lighter purple segment on the left edge holds
+   the cellular glyph, the live readout follows on the dark glass.
+   Surface height comes from the shared data-capsule rule above; this block
+   only adds the horizontal metrics. */
+.traffic-widget {
+    margin-left: 6px;
+    margin-right: 6px;
+    padding: 0 10px 0 0;
+    min-width: 206px;
+}
+.traffic-widget:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(26, 20, 44, 0.90),
+        stop:1 rgba(13, 10, 24, 0.86));
+    border: 1px solid rgba(207, 192, 242, 0.26);
+    border-top: 1px solid rgba(231, 222, 255, 0.18);
+}
+/* Glyph segment — stretches with the capsule, square on its right edge so it
+   reads as part of the pill, rounded on the left to match the capsule. */
+.traffic-widget .net-signal {
+    padding: 0 8px;
+    margin: 0 6px 0 0;
+    color: var(--purple-200);
+    font-size: 15px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(160, 134, 226, 0.52),
+        stop:1 rgba(110, 87, 178, 0.40));
+    border-right: 1px solid rgba(207, 192, 242, 0.10);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+.traffic-widget:hover .net-signal {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(172, 147, 236, 0.60),
+        stop:1 rgba(122, 98, 190, 0.48));
+}
+.traffic-widget .label {
+    color: #f2eeff;
+    font-family: "JetBrainsMono NFP";
+    font-size: 12px;
+    font-weight: 500;
+    padding: 0;
+    /* Fixed numeric column: the capsule keeps one width whether the readout
+       says "0 B/s" or "1023 KB/s" (mono digits make this exact). Left-aligned
+       so each number stays tight to its arrow instead of floating mid-column. */
+    min-width: 63px;
+    qproperty-alignment: 'AlignLeft|AlignVCenter';
+}
+.traffic-widget .label.offline {
+    color: var(--text-secondary);
+}
+/* Direction arrows: quiet lavender ticks, monochrome with the readout */
+.traffic-widget .net-down,
+.traffic-widget .net-up {
+    font-size: 11px;
+    color: rgba(207, 192, 242, 0.85);
+    margin: 1px 4px 0 0;
+}
+.traffic-widget .net-up {
+    margin: 1px 4px 0 7px;
+}
+.traffic-widget:hover .net-down,
+.traffic-widget:hover .net-up {
+    color: var(--purple-200);
+}
+.traffic-widget .icon.offline {
+    color: var(--red);
+}
+.traffic-menu {
+    min-width: 320px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(38, 28, 63, 0.72),
+        stop:1 rgba(14, 10, 26, 0.68));
+    border: 1px solid rgba(207, 192, 242, 0.14);
+    border-top: 1px solid rgba(231, 222, 255, 0.20);
+    border-radius: var(--radius-popup);
+    color: var(--text-primary);
+    font-family: var(--font-name-primary);
+}
+.traffic-menu .header .title {
+    padding: 14px;
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+}
+.traffic-menu .header .reset-button {
+    font-size: var(--text-small);
+    padding: var(--padding-button);
+    margin-right: 14px;
+    border-radius: var(--radius-normal);
+    font-weight: var(--font-bold);
+    background-color: transparent;
+}
+.traffic-menu .reset-button:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-hover-primary);
+    border: 1px solid var(--border);
+}
+/* Speed column styles */
+.traffic-menu .download-speed,
+.traffic-menu .upload-speed {
+    background-color: transparent;
+    padding: 10px;
+    margin-right: 12px;
+    margin-left: 12px;
+    margin-top: 16px;
+    margin-bottom: 0;
+}
+.traffic-menu .speed-separator {
+    max-width: 1px;
+    background-color: transparent;
+    margin: 32px 0 16px 0;
+}
+.traffic-menu .upload-speed-value,
+.traffic-menu .download-speed-value {
+    font-size: var(--text-3xl);
+    font-weight: var(--font-bold-xl);
+    color: var(--text-primary);
+}
+.traffic-menu .upload-speed-unit,
+.traffic-menu .download-speed-unit {
+    font-size: var(--text-normal);
+    font-weight: var(--font-bold);
+    padding-top: var(--margin-normal);
+}
+.traffic-menu .upload-speed-placeholder,
+.traffic-menu .download-speed-placeholder {
+    color: var(--text-secondary);
+    font-size: var(--text-small);
+    padding-bottom: 18px;
+}
+
+/* Section and data styles */
+.traffic-menu .section-title {
+    font-size: var(--text-small);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+.traffic-menu .session-section,
+.traffic-menu .today-section,
+.traffic-menu .alltime-section {
+    margin: 8px 8px 0 8px;
+    padding: 0 10px 10px 10px;
+    background-color: transparent;
+}
+.traffic-menu .data-text {
+    font-size: var(--text-normal);
+    color: var(--text-secondary);
+    padding: var(--margin-small);
+}
+.traffic-menu .data-value {
+    font-weight: var(--font-bold);
+    font-size: var(--text-normal);
+    padding: var(--margin-small);
+}
+
+/* Interface and Internet info styles */
+.traffic-menu .interface-info {
+    margin-top: 12px;
+    border-top: 1px solid var(--border);
+}
+.traffic-menu .interface-info,
+.traffic-menu .internet-info {
+    font-size: var(--text-small);
+    color: var(--text-secondary);
+    padding: 8px 0;
+    font-family: var(--font-name-primary);
+}
+.traffic-menu .internet-info.connected {
+    background-color: var(--bg-green-tint);
+    color: var(--green);
+}
+.traffic-menu .internet-info.disconnected {
+    background-color: var(--bg-red-tint);
+    color: var(--red);
+}
+
+/* Taskbar — states per YASB docs: no class = closed/pinned, .running = open
+   but not focused (incl. minimized), .foreground = active window */
+.taskbar-widget {
+    margin-left: 27px;
+}
+.taskbar-widget:hover {
+    background-color: transparent;
+}
+/* Closed pinned apps: plain launcher, no highlight */
+.taskbar-widget .app-container {
+    border-radius: var(--radius-normal);
+    padding: 0 7px;
+    margin: 0 1px;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    background-color: transparent;
+}
+/* Opened but not focused: dim highlight — violet tint + dark-purple underline */
+.taskbar-widget .app-container.running {
+    background-color: rgba(113, 89, 179, 0.12);
+    border-bottom: 2px solid var(--purple-700);
+}
+.taskbar-widget .app-container:hover {
+    background-color: rgba(113, 89, 179, 0.20);
+    border-bottom: 2px solid var(--purple-500);
+}
+/* Active (focused) window: strong highlight — bright underline + clear tint */
+.taskbar-widget .app-container.foreground {
+    background-color: rgba(113, 89, 179, 0.28);
+    border-bottom: 2px solid var(--purple-400);
+}
+.taskbar-widget .app-container.flashing {
+    background-color: var(--bg-red-tint);
+    border-bottom: 2px solid var(--red);
+}
+.taskbar-widget .app-container .app-title {
+    padding-left: 4px;
+    color: var(--subtext0);
+    font-size: 12px;
+    font-family: "Segoe UI";
+}
+.taskbar-widget .app-container.foreground .app-title {
+    color: var(--text);
+}
+/* Taskbar preview popup is very limited in styling options, do not use margins/paddings here */
+.taskbar-preview {
+    border-radius: var(--radius-normal);
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border);
+}
+.taskbar-preview .header {
+    padding-bottom: 18px;
+    padding-top: var(--margin-normal);
+}
+.taskbar-preview .header .title {
+    color: var(--text-primary);
+    font-weight: var(--font-bold);
+    font-size: var(--text-normal);
+}
+/* Close button (X) on the hover preview */
+.taskbar-preview .close-button {
+    color: var(--subtext0);
+    font-size: 20px;
+    background-color: transparent;
+    border: none;
+    min-width: 20px;
+    min-height: 20px;
+    border-radius: 4px;
+}
+.taskbar-preview .close-button:hover {
+    color: var(--crust);
+    background-color: var(--red);
+}
+
+/* Systray */
+.systray {
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0 2px;
+}
+.systray .button {
+    border-radius: 6px;
+    padding: 3px 5px;
+    background-color: transparent;
+    outline: none;
+}
+.systray .button .icon {
+    font-size: 14px;
+}
+.systray .button:hover,
+.systray .unpinned-visibility-btn:hover {
+    background: var(--bg-hover-primary);
+}
+/* Hidden tray icons group as a translucent lavender-tinted box */
+.systray .unpinned-container {
+    border-radius: 8px;
+    background-color: var(--bg-systray-menu);
+    border: 1px solid rgba(147, 121, 211, 0.25);
+    margin: 2px 4px;
+    padding: 0 2px;
+}
+.systray .pinned-container {
+    padding: 0 2px;
+}
+.systray .pinned-container:hover {
+    background: transparent;
+}
+.systray .button[dragging="true"] {
+    background-color: var(--bg-hover-primary);
+    border: 1px solid var(--purple-400);
+}
+.systray .unpinned-visibility-btn {
+    border-radius: 6px;
+    height: 20px;
+    width: 16px;
+    background-color: transparent;
+    border: none;
+    font-size: 14px;
+    outline: none;
+    /* NoFocus: Space on the bar can no longer re-click the popup anchor.
+       Works once YASB preserves qproperty-* case; inert on older builds. */
+    -qproperty-focusPolicy: 0;
+}
+/* Overflow tray icons open in a glass grid under the bar */
+.systray-popup {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(36, 27, 60, 0.72),
+        stop:1 rgba(15, 11, 28, 0.68));
+    border: 1px solid rgba(207, 192, 242, 0.16);
+    border-radius: var(--radius-popup);
+    padding: 6px;
+}
+.systray-popup-container {
+    background: transparent;
+}
+.systray-popup .button {
+    min-width: 34px;
+    max-width: 34px;
+    min-height: 34px;
+    max-height: 34px;
+    padding: 0;
+    margin: 2px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background-color: transparent;
+}
+.systray-popup .button:hover {
+    background-color: rgba(147, 121, 211, 0.18);
+    border: 1px solid rgba(207, 192, 242, 0.14);
+}
+.systray-popup .button.drag-over {
+    background-color: rgba(207, 192, 242, 0.22);
+    border: 1px solid var(--purple-300);
+}
+
+/* Media — now-playing pill with a glass surface */
+.media-widget {
+    margin: 4px 5px;
+    padding: 0 6px 0 3px;
+}
+.media-widget:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(74, 58, 118, 0.64),
+        stop:0.55 rgba(41, 31, 70, 0.52),
+        stop:1 rgba(22, 16, 40, 0.58));
+    border: 1px solid rgba(207, 192, 242, 0.20);
+    border-top: 1px solid rgba(231, 222, 255, 0.26);
+}
+.media-widget .label {
+    color: var(--text-primary);
+    padding: 3px 10px 3px 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.media-widget .label.alt {
+    color: var(--text-secondary);
+}
+.media-widget .btn {
+    color: var(--purple-200);
+    padding: 0;
+    margin: 0 1px;
+    min-width: 22px;
+    max-width: 22px;
+    min-height: 22px;
+    max-height: 22px;
+    border-radius: 11px;
+    font-family: var(--font-name-icons);
+    font-size: 11px;
+    font-weight: var(--font-normal);
+}
+.media-widget .btn.prev {
+    margin-left: 6px;
+}
+.media-widget .btn:hover {
+    color: var(--text-primary);
+    background-color: rgba(147, 121, 211, 0.20);
+}
+.media-widget .btn.play {
+    font-size: 12px;
+    color: var(--purple-900);
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 var(--purple-300),
+        stop:1 var(--purple-400));
+}
+.media-widget .btn.play:hover {
+    color: var(--purple-900);
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 var(--purple-200),
+        stop:1 var(--purple-300));
+}
+.media-widget .btn.disabled {
+    color: var(--overlay0);
+    font-size: 11px;
+    background: transparent;
+}
+.media-widget .btn.disabled:hover {
+    color: var(--overlay0);
+    background: transparent;
+}
+
+.media-menu {
+    min-width: 520px;
+    max-width: 620px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(38, 28, 63, 0.72),
+        stop:1 rgba(14, 10, 26, 0.68));
+    border: 1px solid rgba(207, 192, 242, 0.14);
+    border-top: 1px solid rgba(231, 222, 255, 0.20);
+    border-radius: var(--radius-popup);
+    padding: 16px;
+}
+.media-menu .title {
+    font-size: 17px;
+    font-weight: var(--font-bold);
+    font-family: var(--font-name-primary);
+    color: var(--text-primary);
+    margin: 4px 0 0 18px;
+}
+.media-menu .artist {
+    font-size: 13px;
+    font-weight: var(--font-normal);
+    font-family: var(--font-name-primary);
+    color: var(--text-secondary);
+    margin: 2px 0 0 18px;
+}
+.media-menu .source {
+    font-size: 11px;
+    font-weight: var(--font-normal);
+    font-family: var(--font-name-primary);
+    color: var(--text-secondary);
+    background-color: var(--bg-hover-primary);
+    border: 1px solid rgba(207, 192, 242, 0.10);
+    border-radius: 9px;
+    padding: 3px 10px;
+    margin: 0 0 0 14px;
+}
+.media-menu .btn {
+    font-family: var(--font-name-icons);
+    font-size: 15px;
+    font-weight: var(--font-normal);
+    margin: 12px 2px 0 2px;
+    min-width: 36px;
+    max-width: 36px;
+    min-height: 36px;
+    max-height: 36px;
+    border-radius: 18px;
+    color: var(--purple-200);
+}
+.media-menu .btn.prev {
+    margin-left: 18px;
+}
+.media-menu .btn:hover {
+    color: var(--text-primary);
+    background-color: rgba(147, 121, 211, 0.20);
+}
+.media-menu .btn.play {
+    min-width: 44px;
+    max-width: 44px;
+    min-height: 44px;
+    max-height: 44px;
+    margin-top: 8px;
+    border-radius: 22px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 var(--purple-300),
+        stop:1 var(--purple-400));
+    border: 1px solid rgba(231, 222, 255, 0.22);
+    color: var(--purple-900);
+    font-size: 18px;
+}
+.media-menu .btn.play:hover {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 var(--purple-200),
+        stop:1 var(--purple-300));
+    border: 1px solid rgba(231, 222, 255, 0.34);
+}
+.media-menu .btn.disabled {
+    color: var(--overlay0);
+    background: transparent;
+    border: none;
+}
+.media-menu .btn.disabled:hover {
+    color: var(--overlay0);
+    background: transparent;
+    border: none;
+}
+.media-menu .media-timeline-container {
+    margin-top: 10px;
+}
+.media-menu .playback-time {
+    font-size: 11px;
+    font-family: var(--font-name-primary);
+    color: var(--text-secondary);
+    min-width: 42px;
+    margin: 0;
+}
+.media-menu .progress-slider {
+    height: 14px;
+    margin: 4px 2px 2px 2px;
+    border-radius: 3px;
+}
+.media-menu .progress-slider::groove {
+    background: var(--surface1);
+    height: 4px;
+    border-radius: 2px;
+}
+.media-menu .progress-slider::groove:hover {
+    background: var(--surface2);
+    height: 6px;
+    border-radius: 3px;
+}
+.media-menu .progress-slider::sub-page {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 var(--purple-400),
+        stop:1 var(--purple-300));
+    border-radius: 2px;
+    height: 4px;
+}
+.media-menu .progress-slider::handle {
+    background: var(--purple-200);
+    width: 12px;
+    height: 12px;
+    margin: -4px 0;
+    border-radius: 6px;
+}
+.media-menu .app-volume-container {
+    background-color: rgba(39, 30, 66, 0.55);
+    border: 1px solid rgba(207, 192, 242, 0.10);
+    padding: 10px 7px;
+    border-radius: 14px;
+    margin-left: 12px;
+}
+.media-menu .app-volume-container .volume-slider {
+    padding: 8px;
+}
+.media-menu .app-volume-container .volume-slider::groove {
+    background: var(--surface2);
+    width: 4px;
+    border-radius: 2px;
+}
+.media-menu .app-volume-container .volume-slider::add-page {
+    background: var(--purple-400);
+    border-radius: 2px;
+}
+.media-menu .app-volume-container .volume-slider::groove:hover {
+    background: var(--surface2);
+    width: 6px;
+    border-radius: 3px;
+}
+.media-menu .app-volume-container .volume-slider::sub-page {
+    background: rgba(12, 9, 22, 0.55);
+    border-radius: 3px;
+}
+.media-menu .app-volume-container .volume-slider::handle {
+    background: var(--purple-200);
+    width: 10px;
+    height: 10px;
+    margin: 0 -3px;
+    border-radius: 5px;
+}
+.media-menu .app-volume-container .mute-button,
+.media-menu .app-volume-container .unmute-button {
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    font-family: var(--font-name-icons);
+    margin-top: 4px;
+}
+.media-menu .app-volume-container .unmute-button {
+    color: var(--text-secondary);
+}
+.media-menu .no-media {
+    font-size: var(--text-normal);
+    font-family: var(--font-name-primary);
+    color: var(--text-secondary);
+    padding: 28px 40px;
+}
+
+/* Shortcuts / keybinds (Alt+I) — native YASB whkd widget and dialog */
+.whkd-widget {
+    padding: 0 6px;
+}
+.whkd-widget .icon {
+    font-size: 15px;
+    color: var(--purple-300);
+}
+.whkd-widget:hover .icon {
+    color: var(--purple-200);
+}
+.whkd-popup {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #221938,
+        stop:1 #100b1c);
+    color: var(--text);
+    font-family: var(--font-name-primary);
+    font-size: 13px;
+}
+.whkd-popup .filter-input {
+    background-color: rgba(207, 192, 242, 0.05);
+    border: 1px solid rgba(207, 192, 242, 0.14);
+    border-radius: 8px;
+    padding: 8px 10px;
+    color: var(--text);
+    selection-background-color: var(--purple-400);
+}
+.whkd-popup .filter-input:focus {
+    border: 1px solid var(--purple-400);
+}
+.whkd-popup .keybind-header {
+    color: var(--purple-200);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 14px 8px 6px 8px;
+}
+.whkd-popup .keybind-row {
+    background-color: transparent;
+    border-radius: 8px;
+    margin: 1px 4px;
+}
+.whkd-popup .keybind-row:hover {
+    background-color: var(--bg-hover-primary);
+}
+.whkd-popup .keybind-button,
+.whkd-popup .keybind-button.special {
+    background-color: rgba(207, 192, 242, 0.07);
+    border: 1px solid rgba(207, 192, 242, 0.16);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font-name-primary);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    margin-right: 4px;
+}
+.whkd-popup .keybind-button.special {
+    background-color: rgba(147, 121, 211, 0.16);
+    border-color: rgba(147, 121, 211, 0.38);
+    color: var(--purple-200);
+}
+.whkd-popup .plus-separator {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    padding: 0 2px;
+    min-width: 12px;
+}
+.whkd-popup .keybind-command {
+    color: var(--text-secondary);
+    padding-left: 12px;
+    font-size: 12px;
+}
+.whkd-popup .edit-config-button {
+    background-color: rgba(147, 121, 211, 0.14);
+    border: 1px solid rgba(147, 121, 211, 0.32);
+    border-radius: 8px;
+    color: var(--purple-200);
+    padding: 9px 14px;
+    margin-top: 8px;
+    font-family: var(--font-name-primary);
+    font-size: 12px;
+    font-weight: 600;
+}
+.whkd-popup .edit-config-button:hover {
+    background-color: rgba(147, 121, 211, 0.24);
+    border-color: var(--purple-400);
+}
+
+/* Komorebi workspaces */
+.komorebi-workspaces .ws-btn {
+    border-radius: 5px;
+    font-size: 10px;
+    width: 10px;
+    height: 10px;
+    margin: 0 4px 0 4px;
+    color: rgba(255, 255, 255, 0);
+    background-color: var(--purple-700);
+}
+.komorebi-workspaces .ws-btn:hover,
+.komorebi-workspaces .ws-btn.populated:hover {
+    background-color: var(--purple-200);
+}
+.komorebi-workspaces .ws-btn.populated {
+    background-color: var(--purple-500);
+}
+.komorebi-workspaces .ws-btn.active {
+    background-color: var(--purple-400);
+    color: rgba(0, 0, 0, 0);
+    width: 26px;
+}
+.komorebi-workspaces:hover {
+    background-color: var(--bg-hover-primary);
+}
+
+/* Komorebi control — start / stop / reload */
+.komorebi-control-widget .widget-container .label,
+.komorebi-control-widget .widget-container .icon {
+    color: var(--purple-300);
+    font-size: 14px;
+}
+.komorebi-control-widget:hover {
+    background-color: var(--bg-hover-primary);
+}
+.komorebi-control-menu {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(36, 27, 60, 0.70),
+        stop:1 rgba(15, 11, 28, 0.66));
+    border: 1px solid rgba(207, 192, 242, 0.16);
+    border-radius: var(--radius-popup);
+    padding: 4px;
+}
+.komorebi-control-menu .button {
+    font-family: var(--font-name-icons);
+    color: rgba(207, 192, 242, 0.40);
+    padding: 8px 14px;
+    font-size: 26px;
+    border-radius: 10px;
+    background-color: rgba(207, 192, 242, 0.04);
+    border: 1px solid transparent;
+}
+.komorebi-control-menu .button:hover {
+    color: var(--purple-100);
+    background-color: rgba(147, 121, 211, 0.18);
+    border: 1px solid rgba(207, 192, 242, 0.18);
+}
+.komorebi-control-menu .button.active {
+    color: var(--purple-200);
+    background-color: rgba(147, 121, 211, 0.20);
+    border: 1px solid rgba(207, 192, 242, 0.16);
+}
+.komorebi-control-menu .button:disabled,
+.komorebi-control-menu .button.active:disabled {
+    color: rgba(207, 192, 242, 0.16);
+    background-color: rgba(207, 192, 242, 0.02);
+    border: 1px solid transparent;
+}
+.komorebi-control-menu .footer .text {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: var(--font-name-secondary);
+    padding: 4px 0 6px 0;
+}
+
+/* Notifications */
+.notification-widget .icon,
+.notification-widget .label {
+    color: var(--purple-300);
+}
+.notification-widget .icon.new-notification {
+    color: var(--purple-200);
+}
+.notification-menu {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 rgba(34, 25, 56, 0.68),
+        stop:1 rgba(15, 11, 28, 0.64));
+    border: 1px solid rgba(207, 192, 242, 0.15);
+    border-radius: var(--radius-popup);
+    min-width: 390px;
+    max-width: 420px;
+    max-height: 640px;
+}
+.notification-menu .header {
+    padding: 12px 14px 8px 16px;
+}
+.notification-menu .header .title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+}
+.notification-menu .header .dnd,
+.notification-menu .header .clear-all {
+    color: var(--purple-200);
+    padding: 5px 10px;
+    margin-left: 4px;
+    border-radius: 8px;
+    background-color: rgba(207, 192, 242, 0.05);
+}
+.notification-menu .header .dnd.active {
+    color: var(--purple-100);
+    background-color: rgba(147, 121, 211, 0.22);
+}
+.notification-menu .header .dnd:hover,
+.notification-menu .header .clear-all:hover {
+    background-color: rgba(147, 121, 211, 0.16);
+}
+.notification-menu .contents .section {
+    margin: 0 12px 10px 12px;
+}
+.notification-menu .contents .section-header {
+    padding: 4px 4px 6px 4px;
+}
+.notification-menu .contents .section-header .name {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+.notification-menu .contents .item {
+    background-color: rgba(39, 30, 66, 0.38);
+    border: 1px solid rgba(207, 192, 242, 0.05);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 4px;
+}
+.notification-menu .contents .item:hover {
+    background-color: rgba(49, 37, 82, 0.46);
+    border: 1px solid rgba(207, 192, 242, 0.10);
+}
+.notification-menu .contents .item .title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+}
+.notification-menu .contents .item .time,
+.notification-menu .contents .item .attribution {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+.notification-menu .contents .item .body {
+    font-size: 12px;
+    color: var(--subtext1);
+    max-height: 57px;
+    margin-top: 2px;
+}
+.notification-menu .contents .item .dismiss,
+.notification-menu .contents .section-header .clear-app {
+    font-family: var(--font-name-icons);
+    font-size: 10px;
+    color: var(--text-secondary);
+    padding: 4px;
+    border-radius: 5px;
+}
+.notification-menu .contents .item .dismiss:hover,
+.notification-menu .contents .section-header .clear-app:hover {
+    background-color: rgba(207, 192, 242, 0.12);
+    color: var(--purple-100);
+}
+.notification-menu .contents .more {
+    font-size: 12px;
+    color: var(--purple-300);
+    padding: 4px;
+}
+.notification-menu .contents .empty {
+    padding: 42px 0;
+}
+.notification-menu .contents .empty .icon {
+    font-family: var(--font-name-icons);
+    font-size: 38px;
+    color: var(--overlay1);
+}
+.notification-menu .contents .empty .text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 10px;
+}
+.notification-menu .footer {
+    border-top: 1px solid rgba(207, 192, 242, 0.08);
+    padding: 10px 16px;
+}
+.notification-menu .footer .label {
+    font-size: 12px;
+    color: var(--purple-300);
+}
+
+/* Language */
+.language-widget .icon {
+    color: var(--purple-300);
+}
+.language-menu {
+    background-color: var(--bg-panel);
+    border-radius: var(--radius-popup);
+    min-width: 300px;
+}
+.language-menu .header {
+    font-family: "Segoe UI";
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+    padding: 12px;
+}
+.language-menu .footer {
+    font-family: "Segoe UI";
+    font-size: 12px;
+    font-weight: 600;
+    padding: 12px;
+    margin-top: 2px;
+    color: var(--overlay1);
+}
+.language-menu .footer:hover {
+    background-color: var(--bg-hover-secondary);
+}
+.language-menu .language-item {
+    padding: 6px 12px;
+    margin: 2px 4px;
+}
+.language-menu .language-item.active {
+    background-color: var(--bg-hover-primary);
+    border-radius: 4px;
+}
+.language-menu .language-item:hover {
+    background-color: var(--bg-hover-secondary);
+}
+.language-menu .language-item.active:hover {
+    background-color: var(--bg-hover-primary);
+    border-radius: 4px;
+}
+.language-menu .language-item .code {
+    font-weight: 900;
+    font-size: 14px;
+    min-width: 40px;
+    text-transform: uppercase;
+}
+.language-menu .language-item .icon {
+    font-size: 16px;
+    margin-right: 8px;
+    color: var(--text);
+}
+.language-menu .language-item .name {
+    font-weight: 600;
+    font-family: "Segoe UI";
+    font-size: 14px;
+}
+.language-menu .language-item .layout {
+    font-weight: 600;
+    font-family: "Segoe UI";
+    font-size: 12px;
+}
+
+/* Grouped widgets */
+/* Grouped widgets — the grouper's own widget frame is the capsule (same
+   element and same box model as .traffic-widget above). The inner .container
+   must add nothing: no margin, no border, no background. */
+.grouped-widgets {
+    padding: 0;
+}
+.grouped-widgets .container {
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+/* 6px + 6px between neighbours = the same 12px used between icon and ring */
+.grouped-widgets .widget {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+.grouped-widgets .grouper-button {
+    background-color: transparent;
+    border: none;
+    color: var(--purple-300);
+    font-size: 10px;
+    padding: 0 4px 0 2px;
+    min-width: 12px;
+}
+.grouped-widgets .grouper-button:hover {
+    color: var(--purple-200);
+}
+
+/* Audio visualizer — native replacement for Cava (Cava CSS left untouched).
+   The meter sits in a glass capsule that echoes the media pill beside it. */
+.audio-visualizer-widget {
+    margin: 4px 0;
+    padding: 0 9px;
+}
+.audio-visualizer-widget .widget-container {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+}
+.audio-visualizer-widget .audio-visualizer-canvas {
+    /* The canvas is a QFrame: without this it paints its palette window colour
+       over the capsule, leaving a dark slab behind the bars. */
+    background: transparent;
+    border: none;
+    /* Qt only parses qlineargradient(); a CSS linear-gradient() is silently
+       dropped and the bars fall back to the default white brush.
+       y1:1 -> y2:0 is bottom-to-top, so every bar keeps the same colour ramp
+       no matter how tall it grows. */
+    -qproperty-fillbrush: qlineargradient(x1:0, y1:1, x2:0, y2:0,
+        stop:0 rgba(124, 100, 196, 0.88),
+        stop:0.55 #b9a4ee,
+        stop:1 #f4efff);
+}
+
