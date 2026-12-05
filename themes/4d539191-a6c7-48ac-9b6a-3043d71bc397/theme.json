@@ -1,0 +1,11 @@
+{
+    "id": "4d539191-a6c7-48ac-9b6a-3043d71bc397",
+    "name": "Glassy Adaptive Command Center",
+    "description": "A customizable YASB desktop status bar for Windows, featuring GlazeWM integration, real-time system monitoring, productivity widgets, media controls, and an adaptive layout.",
+    "style": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/4d539191-a6c7-48ac-9b6a-3043d71bc397/styles.css",
+    "config": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/4d539191-a6c7-48ac-9b6a-3043d71bc397/config.yaml",
+    "readme": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/4d539191-a6c7-48ac-9b6a-3043d71bc397/readme.md",
+    "image": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/4d539191-a6c7-48ac-9b6a-3043d71bc397/image.png",
+    "author": "Auric-Coder",
+    "publish_date": "2026-12-05T07:49:01.203683"
+}
