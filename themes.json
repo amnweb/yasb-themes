@@ -1,4 +1,33 @@
 {
+    "4d539191-a6c7-48ac-9b6a-3043d71bc397": {
+        "id": "4d539191-a6c7-48ac-9b6a-3043d71bc397",
+        "name": "Glassy Adaptive Command Center",
+        "description": "A customizable YASB desktop status bar for Windows, featuring GlazeWM integration, real-time system monitoring, productivity widgets, media controls, and an adaptive layout.",
+        "style": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/4d539191-a6c7-48ac-9b6a-3043d71bc397/styles.css",
+        "config": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/4d539191-a6c7-48ac-9b6a-3043d71bc397/config.yaml",
+        "readme": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/4d539191-a6c7-48ac-9b6a-3043d71bc397/readme.md",
+        "image": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/4d539191-a6c7-48ac-9b6a-3043d71bc397/image.png",
+        "author": "Auric-Coder",
+        "publish_date": "2026-12-05T07:49:01.203683",
+        "widgets": [
+            "GlazeWM Workspaces",
+            "GlazeWM Tiling Direction",
+            "CPU",
+            "GPU",
+            "Memory",
+            "Traffic",
+            "Taskbar",
+            "Audio Visualizer",
+            "Systray",
+            "Open Meteo",
+            "Wallpapers",
+            "Notes",
+            "Notifications",
+            "Volume",
+            "Clock",
+            "Control Center"
+        ]
+    },
     "09c9be3d-7d44-4093-9f34-a575895c2e1b": {
         "id": "09c9be3d-7d44-4093-9f34-a575895c2e1b",
         "name": "LUNARIS",
