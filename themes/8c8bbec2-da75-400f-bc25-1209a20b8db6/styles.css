@@ -1,0 +1,1480 @@
+/* ============================================================
+   YASB stylesheet — Graphite with Pastel Sage
+   One palette, semantic variables, no hard-coded colors below.
+   ============================================================ */
+:root {
+  /* Fonts */
+  --font-name-primary: "Outfit", "JetBrainsMono NFP", "Vazirmatn", "Segoe UI";
+  --font-name-secondary: "Outfit", "JetBrainsMono NFP";
+  --font-name-icons: "Segoe Fluent Icons";
+
+  /* Typography */
+  --text-small: 12px;
+  --text-normal: 14px;
+  --text-lg: 16px;
+  --text-xl: 18px;
+  --text-2xl: 24px;
+  --text-3xl: 30px;
+  --text-5xl: 48px;
+  --text-6xl: 64px;
+  --font-normal: 400;
+  --font-bold: 600;
+  --font-bold-xl: 900;
+
+  /* Accent scale — the widget/icon colors */
+  --blue-900: #13201f;
+  --blue-800: #1e3030;
+  --blue-700: #2b4241;
+  --blue-600: #3f625e;
+  --blue-500: #5e8f85;
+  --blue-400: #8bbbaa;
+  --blue-300: #a8d5c5;
+  --blue-200: #c3e5d9;
+  --blue-100: #e0f3ea;
+
+  /* Status colors — semantic only (errors, connectivity, alerts) */
+  --red: #db8992;
+  --green: #9bcbb1;
+  --yellow: #e3c78b;
+  --cpu-blue: #82b8e8;
+  --gpu-green: #72c987;
+
+  /* Neutrals — near-black graphite surfaces */
+  --text: #e4e7e6;
+  --subtext1: #bcc5c3;
+  --subtext0: #929e9b;
+  --overlay2: #788582;
+  --overlay1: #5e6b68;
+  --overlay0: #46514f;
+  --surface2: #344663;
+  --surface1: #293953;
+  --surface0: #202725;
+  --base: #181d1c;
+  --mantle: #121716;
+  --crust: #0d1110;
+
+  /* Semantic aliases */
+  --text-primary: var(--text);
+  --text-secondary: var(--subtext0);
+  --accent: var(--blue-400);
+  --menu-accent: #5d88a8;
+  --menu-accent-light: #b1c5d6;
+  --menu-highlight: rgba(93, 136, 168, 0.2);
+  --menu-border: rgba(115, 154, 181, 0.24);
+  --menu-border-strong: rgba(115, 154, 181, 0.4);
+  --bg-primary: rgba(23, 28, 27, 0.94);
+  /* Translucent panel for menus/popups (pair with blur: true in config) */
+  --bg-panel: rgba(20, 31, 52, 0.55);
+  /* Systray popup box — translucent deep blue */
+  --bg-systray-menu: rgba(23, 34, 56, 0.45);
+  --bg-secondary: var(--crust);
+  --bg-hover-primary: rgba(201, 218, 211, 0.08);
+  --bg-hover-secondary: rgba(201, 218, 211, 0.05);
+  --bg-hover-third: rgba(201, 218, 211, 0.13);
+  --border: rgba(63, 75, 72, 0.65);
+  --bg-green-tint: rgba(155, 203, 177, 0.14);
+  --bg-red-tint: rgba(219, 137, 146, 0.14);
+  --bg-yellow-tint: rgba(227, 199, 139, 0.12);
+
+  /* Layout */
+  --radius-normal: 8px;
+  /* Popup surface radius. Windows 11 clips every blur window with
+       DWMWCP_ROUND (8px), so matching it makes the painted panel edge land
+       exactly on the blur corner instead of leaving a square sliver of the
+       blur panel showing through. */
+  --radius-popup: 8px;
+  --radius-xl: 20px;
+  --padding-normal: 0 8px;
+  --margin-small: 2px 0;
+  --margin-normal: 8px;
+  --margin-lg: 12px;
+  --padding-label: 0px 2px 0px 2px;
+  --padding-menu: 12px 84px 12px 14px;
+  --padding-button: 4px 8px;
+  --margin-widget: 0px 0;
+  --padding-tooltip: 12px 24px;
+}
+
+* {
+  font-size: var(--text-normal);
+  color: var(--text-primary);
+  font-weight: var(--font-bold);
+  font-family: var(--font-name-primary);
+  margin: 0;
+  padding: 0;
+}
+
+.yasb-bar {
+  padding: var(--padding-normal);
+  margin: 0;
+  /* Liquid-glass acrylic: muted graphite edges over a near-black core */
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 1,
+    y2: 0,
+    stop: 0 rgba(13, 17, 16, 0.68),
+    stop: 0.35 rgba(8, 11, 10, 0.5),
+    stop: 0.65 rgba(8, 11, 10, 0.5),
+    stop: 1 rgba(13, 17, 16, 0.68)
+  );
+  border-bottom: 1px solid rgba(205, 220, 214, 0.07);
+}
+.widget {
+  padding: var(--padding-normal);
+  margin: var(--margin-widget);
+  border-radius: var(--radius-normal);
+}
+.widget .label {
+  padding: var(--padding-label);
+  font-family: var(--font-name-primary);
+}
+.icon {
+  font-size: var(--text-xl);
+  color: var(--text);
+}
+
+/* ---------------------------------------------------------------
+   Pill surfaces — two families, one vertical geometry.
+   Asymmetric margins lower the capsules within the 30px bar.
+   --------------------------------------------------------------- */
+.media-widget {
+  margin-top: 2px;
+  margin-bottom: 1px;
+  border-radius: 14px;
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(26, 36, 60, 0.58),
+    stop: 0.55 rgba(20, 31, 52, 0.46),
+    stop: 1 rgba(17, 26, 46, 0.52)
+  );
+  border: 1px solid rgba(205, 220, 214, 0.16);
+  border-top: 1px solid rgba(231, 239, 235, 0.2);
+}
+/* The data capsules share the same outer geometry. */
+.grouped-widgets,
+.traffic-widget {
+  border-radius: 11px;
+}
+.grouped-widgets {
+  margin-top: 2px;
+  margin-bottom: 1px;
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(26, 36, 60, 0.58),
+    stop: 0.55 rgba(20, 31, 52, 0.46),
+    stop: 1 rgba(17, 26, 46, 0.52)
+  );
+  border: 1px solid rgba(205, 220, 214, 0.16);
+  border-top: 1px solid rgba(231, 239, 235, 0.2);
+}
+.traffic-widget {
+  margin-top: 4px;
+  margin-bottom: 4px;
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(24, 30, 28, 0.86),
+    stop: 1 rgba(14, 18, 17, 0.8)
+  );
+  border: 1px solid rgba(205, 220, 214, 0.15);
+  border-top: 1px solid rgba(231, 239, 235, 0.09);
+}
+
+/* Menus — liquid glass (bar, control center, device selectors) */
+.context-menu {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(26, 36, 60, 0.58),
+    stop: 1 rgba(17, 26, 46, 0.54)
+  );
+  border: 1px solid var(--menu-border);
+  border-radius: var(--radius-popup);
+  padding: 6px;
+  color: var(--text);
+  font-family: var(--font-name-primary);
+  font-size: 13px;
+}
+.context-menu::item {
+  background-color: transparent;
+  color: var(--text);
+  padding: 7px 14px;
+  margin: 1px 4px;
+  border-radius: 8px;
+}
+.context-menu::item:selected {
+  background-color: var(--menu-highlight);
+  color: var(--menu-accent-light);
+}
+.context-menu::item:disabled {
+  color: var(--overlay2);
+  background-color: transparent;
+}
+.context-menu::separator {
+  height: 1px;
+  background-color: rgba(205, 220, 214, 0.1);
+  margin: 6px 10px;
+}
+.context-menu::indicator:checked {
+  width: 4px;
+  height: 12px;
+  margin-left: 2px;
+  background-color: var(--menu-accent);
+  border-radius: 2px;
+}
+.context-menu::indicator:unchecked {
+  width: 4px;
+  height: 12px;
+  margin-left: 2px;
+  background-color: transparent;
+}
+.context-menu::right-arrow {
+  width: 8px;
+  height: 8px;
+  padding-right: 10px;
+}
+
+/* Quick Launch — glass search popup */
+.quick-launch-popup .container {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(26, 36, 60, 0.72),
+    stop: 1 rgba(17, 26, 46, 0.68)
+  );
+  border: 1px solid var(--menu-border);
+  border-radius: var(--radius-popup);
+  padding: 10px;
+  color: var(--text);
+  font-family: var(--font-name-primary);
+}
+.quick-launch-popup .search {
+  padding: 10px 14px;
+  margin: 4px 6px 10px;
+  background-color: rgba(20, 31, 52, 0.85);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.quick-launch-popup .search .search-input {
+  background-color: transparent;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-name-primary);
+  font-size: var(--text-lg);
+  padding: 4px 0;
+}
+.quick-launch-popup .search .search-icon,
+.quick-launch-popup .search .search-submit-icon {
+  color: transparent;
+  font-size: 0;
+  min-width: 0;
+  max-width: 0;
+  min-height: 0;
+  max-height: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+}
+.quick-launch-popup .search .search-input:focus {
+  background-color: rgba(20, 31, 52, 0.95);
+  border: 1px solid var(--menu-accent);
+  border-radius: 4px;
+}
+.quick-launch-popup .results-list-view {
+  background: transparent;
+  border: none;
+  color: var(--text);
+}
+.quick-launch-popup .results-list-view::item {
+  background: transparent;
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 10px;
+  margin: 2px 4px;
+}
+.quick-launch-popup .results-list-view::item:hover,
+.quick-launch-popup .results-list-view::item:selected {
+  background-color: var(--menu-highlight);
+  color: var(--text);
+}
+.quick-launch-popup .results-list-view .description {
+  color: var(--text-secondary);
+}
+
+/* Motion — shared hover/press feedback */
+.widget-container,
+.home-menu .menu-item,
+.audio-container .device,
+.language-menu .language-item,
+.language-menu .footer,
+.traffic-menu .reset-button,
+.systray .button,
+.systray .unpinned-visibility-btn,
+.taskbar-widget .app-container,
+.komorebi-workspaces .ws-btn,
+.media-widget .btn,
+.media-menu .btn,
+.power-menu-popup .button,
+.open-meteo-card-day,
+.grouped-widgets .grouper-button {
+  transition:
+    background-color 150ms ease-out,
+    color 150ms ease-out,
+    border-color 150ms ease-out,
+    opacity 100ms ease-out;
+}
+/* Keep widgets fully opaque after activation; feedback is colour-based only.
+   A lingering :pressed opacity used to leave clicked icons grey and dimmed. */
+.widget-container,
+.widget-container:pressed,
+.widget-container:clicked {
+  opacity: 1;
+}
+/* Tooltip */
+.tooltip {
+  margin-top: var(--margin-small);
+  padding: var(--padding-tooltip);
+  background-color: var(--bg-primary);
+  border-radius: var(--radius-normal);
+  border: 1px solid rgba(205, 220, 214, 0.15);
+  color: var(--text-primary);
+  font-size: var(--text-normal);
+  font-weight: var(--font-bold);
+}
+
+/* Global styles for Progress Circle */
+.progress-circle {
+  padding-right: 4px;
+}
+
+/* Home */
+.home-widget .icon {
+  font-size: var(--text-lg);
+  color: var(--blue-300);
+}
+.home-widget:hover {
+  background-color: var(--bg-hover-primary);
+}
+.home-menu {
+  background-color: var(--bg-panel);
+  border-radius: var(--radius-popup);
+}
+.home-menu .menu-item {
+  padding: var(--padding-menu);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+}
+.home-menu .menu-item:hover {
+  background-color: var(--bg-hover-primary);
+}
+.home-menu .separator {
+  max-height: 1px;
+  background-color: var(--border);
+}
+
+/* OpenMeteo */
+.open-meteo-widget .icon {
+  margin: 0 2px 0 0;
+  font-size: 14px;
+  color: var(--text);
+}
+.open-meteo-widget .icon.sunnyDay {
+  color: var(--text);
+}
+.open-meteo-widget .icon.clearNight {
+  font-size: var(--text-xl);
+  color: var(--text);
+}
+
+/* OpenMeteo Card */
+.open-meteo-card {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--menu-border);
+  border-radius: var(--radius-popup);
+}
+.open-meteo-card-today .label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.open-meteo-card-today .label.location {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+}
+.open-meteo-card-today .label.sunrisesunset,
+.open-meteo-card-today .label.sunrisesunset-icon {
+  color: var(--menu-accent-light);
+}
+.open-meteo-card-day {
+  border-radius: 6px;
+  background-color: rgba(25, 35, 55, 0.35);
+  border: 1px solid transparent;
+}
+.open-meteo-card-day .label {
+  font-size: 13px;
+}
+.open-meteo-card-day .day-name {
+  color: var(--text-secondary);
+}
+.open-meteo-card-day .day-temp-max {
+  color: var(--text);
+}
+.open-meteo-card-day .day-temp-min {
+  color: var(--text-secondary);
+}
+.open-meteo-card-day.active {
+  background-color: var(--menu-highlight);
+  border: 1px solid var(--menu-border-strong);
+}
+.open-meteo-card-day:hover {
+  background-color: var(--menu-highlight);
+}
+.open-meteo-card .hourly-container {
+  border: none;
+  background-color: transparent;
+  min-height: 150px;
+}
+.open-meteo-card .hourly-data {
+  background-color: var(--menu-accent);
+  font-size: 11px;
+  font-weight: bold;
+}
+.open-meteo-card .hourly-data.temperature {
+  background-color: var(--menu-accent);
+}
+.open-meteo-card .hourly-data.rain {
+  background-color: #9bc3d5;
+}
+.open-meteo-card .hourly-data.snow {
+  background-color: var(--menu-accent-light);
+}
+.open-meteo-card .hourly-data-button {
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+.open-meteo-card .hourly-data-button.active {
+  color: var(--text);
+  background-color: var(--menu-highlight);
+  border: 1px solid var(--menu-border-strong);
+}
+.open-meteo-card .search-head {
+  font-size: 18px;
+  font-weight: 600;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text);
+}
+.open-meteo-card .search-description {
+  font-size: 14px;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text-secondary);
+  padding-bottom: 8px;
+}
+.open-meteo-card .search-input {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: rgba(16, 24, 42, 0.45);
+  color: var(--text);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+.open-meteo-card .search-input:focus {
+  border: 1px solid var(--menu-accent);
+  background-color: rgba(16, 24, 42, 0.65);
+}
+.open-meteo-card .search-results {
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: transparent;
+  color: var(--text);
+  font-size: 13px;
+}
+.open-meteo-card .search-results::item {
+  padding: 6px;
+}
+.open-meteo-card .search-results::item:hover {
+  background-color: var(--menu-highlight);
+}
+.open-meteo-card .no-data-icon {
+  font-size: 88px;
+  color: var(--menu-accent);
+}
+.open-meteo-card .no-data-text {
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+/* Clock */
+.calendar {
+  background-color: var(--bg-panel);
+  border-radius: var(--radius-popup);
+}
+.calendar .calendar-table,
+.calendar .calendar-table::item {
+  background-color: transparent;
+  color: var(--text-secondary);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: var(--text-lg);
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+}
+.calendar .calendar-table::item:selected {
+  color: var(--text-primary);
+  background-color: var(--bg-hover-primary);
+  border-radius: var(--radius-normal);
+}
+.calendar .day-label,
+.calendar .month-label,
+.calendar .date-label,
+.calendar .week-label,
+.calendar .holiday-label {
+  font-family: var(--font-name-primary);
+  font-size: var(--text-lg);
+  min-width: 250px;
+  max-width: 300px;
+}
+.calendar .week-label,
+.calendar .holiday-label {
+  font-size: var(--text-normal);
+  font-weight: var(--font-bold);
+  color: var(--text-secondary);
+}
+.calendar .holiday-label {
+  color: var(--text-primary);
+  font-weight: var(--font-bold);
+}
+.calendar .month-label {
+  font-weight: normal;
+}
+.calendar .date-label {
+  font-size: 89px;
+  font-weight: var(--font-bold-xl);
+  margin-top: -12px;
+}
+.clock-widget .label {
+  color: var(--text-primary);
+}
+
+.quick-launch-widget .icon {
+  color: var(--text);
+}
+
+/* Volume — bar readout plus a glass slider popup */
+.volume-widget .icon {
+  font-size: 14px;
+  color: var(--blue-300);
+}
+.volume-widget .label {
+  color: var(--text-primary);
+}
+
+.audio-menu {
+  min-width: 250px;
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(28, 38, 62, 0.72),
+    stop: 1 rgba(15, 23, 42, 0.68)
+  );
+  border: 1px solid var(--menu-border);
+  border-top: 1px solid var(--menu-border);
+  border-radius: var(--radius-popup);
+  padding: 6px;
+  color: var(--text-primary);
+  font-family: var(--font-name-primary);
+}
+.audio-menu .device {
+  padding: 8px 12px;
+  margin: 1px 2px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.audio-menu .device:hover {
+  color: var(--text-primary);
+  background-color: var(--menu-highlight);
+}
+.audio-menu .device.selected {
+  color: var(--menu-accent-light);
+  background-color: var(--menu-highlight);
+  border: 1px solid var(--menu-border-strong);
+}
+.audio-menu .audio-container,
+.audio-menu .system-volume-container,
+.audio-menu .apps-container,
+.audio-menu .app-volume {
+  background: transparent;
+}
+.audio-menu .system-volume-container {
+  padding: 8px 8px 6px 8px;
+}
+.audio-menu .volume-slider {
+  min-width: 210px;
+  height: 16px;
+}
+.audio-menu .volume-slider::groove:horizontal {
+  background: var(--surface1);
+  height: 6px;
+  border-radius: 3px;
+}
+.audio-menu .volume-slider::groove:horizontal:hover {
+  background: var(--surface2);
+}
+.audio-menu .volume-slider::sub-page:horizontal {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 1,
+    y2: 0,
+    stop: 0 var(--blue-500),
+    stop: 1 var(--blue-300)
+  );
+  border-radius: 3px;
+}
+.audio-menu .volume-slider::add-page:horizontal {
+  background: transparent;
+}
+.audio-menu .volume-slider::handle:horizontal {
+  background: var(--blue-200);
+  width: 14px;
+  height: 14px;
+  margin: -4px 0;
+  border-radius: 7px;
+}
+.audio-menu .volume-slider::handle:horizontal:hover {
+  background: var(--text);
+}
+
+/* Power Menu */
+.uptime {
+  font-size: var(--text-xl);
+  margin-bottom: 45px;
+  color: var(--text-primary);
+  font-weight: var(--font-bold);
+}
+.power-menu-widget .label {
+  color: var(--red);
+  font-size: 16px;
+}
+.power-menu-popup {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(24, 34, 56, 0.62),
+    stop: 1 rgba(12, 19, 34, 0.58)
+  );
+  border: 1px solid var(--menu-border);
+  border-radius: var(--radius-popup);
+}
+.power-menu-popup .button {
+  padding: 0;
+  width: 240px;
+  height: 120px;
+  border-radius: 12px;
+  background-color: rgba(205, 220, 214, 0.04);
+  font-family: var(--font-name-primary);
+  color: var(--text-primary);
+  border: 1px solid rgba(205, 220, 214, 0.1);
+  margin: var(--margin-normal);
+}
+.power-menu-popup .button.hover,
+.power-menu-popup .button:hover {
+  background-color: var(--menu-highlight);
+  border: 1px solid var(--menu-border-strong);
+}
+.power-menu-popup .button .label {
+  margin-bottom: var(--margin-normal);
+  font-size: var(--text-lg);
+  font-weight: var(--font-bold);
+}
+.power-menu-popup .button .icon {
+  font-size: var(--text-5xl);
+  padding-top: var(--margin-normal);
+  color: var(--text-primary);
+}
+.power-menu-popup .button.cancel .icon,
+.power-menu-popup .button.cancel .label {
+  color: var(--gpu-green);
+}
+.power-menu-popup .button.shutdown .icon,
+.power-menu-popup .button.shutdown .label {
+  color: var(--red);
+}
+
+/* CPU */
+.cpu-widget .icon {
+  font-size: var(--text-normal);
+  padding-bottom: 1px;
+  padding-left: 8px;
+  color: var(--cpu-blue);
+}
+.cpu-widget .label {
+  color: var(--cpu-blue);
+  padding-top: 1px;
+  padding-left: 4px;
+  padding-right: 8px;
+  font-family: var(--font-name-secondary);
+}
+/* Alt (right-click) text matches the rest of the bar, not the icon accent */
+.cpu-widget .label.alt {
+  color: var(--text-primary);
+}
+
+/* Memory */
+.memory-widget .icon {
+  font-size: var(--text-normal);
+  padding-bottom: 1px;
+  padding-left: 8px;
+  color: var(--yellow);
+}
+.memory-widget .label {
+  color: var(--text);
+  padding-top: 1px;
+  padding-left: 4px;
+}
+.memory-widget .label.alt {
+  color: var(--text-primary);
+}
+
+/* GPU */
+.gpu-widget .icon {
+  font-size: 20px;
+  padding-bottom: 1px;
+  padding-left: 8px;
+  color: var(--gpu-green);
+}
+.gpu-widget .label {
+  color: var(--gpu-green);
+  padding-top: 1px;
+  padding-left: 4px;
+  padding-right: 8px;
+  font-family: var(--font-name-secondary);
+}
+.gpu-widget .label.alt {
+  color: var(--text-primary);
+}
+
+/* Usage popups — GPU, CPU, Memory */
+.gpu-popup,
+.cpu-popup,
+.memory-popup {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(24, 34, 56, 0.66),
+    stop: 1 rgba(12, 19, 34, 0.62)
+  );
+  border: 1px solid var(--menu-border);
+  border-radius: var(--radius-popup);
+  min-width: 380px;
+}
+.gpu-popup .header,
+.cpu-popup .header,
+.memory-popup .header {
+  background: transparent;
+  padding: 10px 14px;
+}
+.gpu-popup .header .text,
+.cpu-popup .header .text,
+.memory-popup .header .text {
+  font-size: 14px;
+  font-weight: 600;
+  font-family: var(--font-name-primary);
+  color: var(--text);
+}
+.gpu-popup .header .pin-btn,
+.cpu-popup .header .pin-btn,
+.memory-popup .header .pin-btn {
+  font-family: var(--font-name-primary);
+  font-size: 13px;
+  background: transparent;
+  border: none;
+  padding: 6px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+}
+.gpu-popup .header .pin-btn:hover,
+.cpu-popup .header .pin-btn:hover,
+.memory-popup .header .pin-btn:hover {
+  background-color: var(--menu-highlight);
+  color: var(--menu-accent-light);
+}
+.gpu-popup .header .pin-btn.pinned,
+.cpu-popup .header .pin-btn.pinned,
+.memory-popup .header .pin-btn.pinned {
+  color: var(--menu-accent-light);
+}
+.gpu-popup .graph-container,
+.cpu-popup .graph-container,
+.memory-popup .graph-container {
+  background: transparent;
+  min-height: 64px;
+}
+.gpu-popup .gpu-graph,
+.cpu-popup .cpu-graph,
+.memory-popup .memory-graph {
+  color: var(--menu-accent);
+}
+.gpu-popup .gpu-graph-grid,
+.cpu-popup .cpu-graph-grid,
+.memory-popup .memory-graph-grid,
+.gpu-popup .gpu-temp-graph-grid {
+  color: rgba(115, 154, 181, 0.1);
+}
+.gpu-popup .gpu-temp-graph {
+  color: var(--menu-accent-light);
+}
+.gpu-popup .graph-title,
+.cpu-popup .graph-title,
+.memory-popup .graph-title {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-family: var(--font-name-secondary);
+  padding: 0 0 4px 14px;
+  margin-top: 12px;
+}
+.gpu-popup .graph-title.first,
+.cpu-popup .graph-title.first,
+.memory-popup .graph-title.first {
+  margin-top: 0;
+}
+.gpu-popup .stats,
+.cpu-popup .stats,
+.memory-popup .stats {
+  background: transparent;
+  padding: 12px;
+}
+.gpu-popup .stats .stat-item,
+.cpu-popup .stats .stat-item,
+.memory-popup .stats .stat-item {
+  background-color: rgba(25, 35, 55, 0.35);
+  border: 1px solid rgba(205, 220, 214, 0.05);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 6px;
+}
+.gpu-popup .stats .stat-label,
+.cpu-popup .stats .stat-label,
+.memory-popup .stats .stat-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-family: var(--font-name-secondary);
+  font-weight: 400;
+  padding: 6px 4px 2px 4px;
+}
+.gpu-popup .stats .stat-value,
+.cpu-popup .stats .stat-value,
+.memory-popup .stats .stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  font-family: var(--font-name-secondary);
+  padding: 0 4px 10px 4px;
+}
+
+/* Taskbar — states per YASB docs: no class = closed/pinned, .running = open
+   but not focused (incl. minimized), .foreground = active window */
+.taskbar-widget {
+  margin-left: 27px;
+}
+.taskbar-widget:hover {
+  background-color: transparent;
+}
+/* Closed pinned apps: plain launcher, no highlight */
+.taskbar-widget .app-container {
+  border-radius: var(--radius-normal);
+  padding: 0 7px;
+  margin: 0 1px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  background-color: transparent;
+}
+/* Opened but not focused: dim highlight — sage tint + muted underline */
+.taskbar-widget .app-container.running {
+  background-color: rgba(104, 159, 143, 0.12);
+  border-bottom: 2px solid var(--blue-700);
+}
+.taskbar-widget .app-container:hover {
+  background-color: rgba(104, 159, 143, 0.2);
+  border-bottom: 2px solid var(--blue-500);
+}
+/* Active (focused) window: stronger highlight — bright underline + clear tint */
+.taskbar-widget .app-container.foreground {
+  background-color: rgba(104, 159, 143, 0.28);
+  border-bottom: 2px solid var(--blue-400);
+}
+.taskbar-widget .app-container.flashing {
+  background-color: var(--bg-red-tint);
+  border-bottom: 2px solid var(--red);
+}
+.taskbar-widget .app-container .app-title {
+  padding-left: 4px;
+  color: var(--subtext0);
+  font-size: 12px;
+  font-family: "Segoe UI";
+}
+.taskbar-widget .app-container.foreground .app-title {
+  color: var(--text);
+}
+/* Taskbar preview popup is very limited in styling options, do not use margins/paddings here */
+.taskbar-preview {
+  border-radius: var(--radius-normal);
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border);
+}
+.taskbar-preview .header {
+  padding-bottom: 18px;
+  padding-top: var(--margin-normal);
+}
+.taskbar-preview .header .title {
+  color: var(--text-primary);
+  font-weight: var(--font-bold);
+  font-size: var(--text-normal);
+}
+/* Close button (X) on the hover preview */
+.taskbar-preview .close-button {
+  color: var(--subtext0);
+  font-size: 20px;
+  background-color: transparent;
+  border: none;
+  min-width: 20px;
+  min-height: 20px;
+  border-radius: 4px;
+}
+.taskbar-preview .close-button:hover {
+  color: var(--crust);
+  background-color: var(--red);
+}
+
+/* Systray */
+.systray {
+  background: transparent;
+  border: none;
+  margin: 0;
+  padding: 0 2px;
+}
+.systray .button {
+  border-radius: 6px;
+  padding: 3px 5px;
+  background-color: transparent;
+  outline: none;
+}
+.systray .button .icon {
+  font-size: 14px;
+}
+.systray .button:hover,
+.systray .unpinned-visibility-btn:hover {
+  background: var(--bg-hover-primary);
+}
+/* Hidden tray icons group as a translucent deep-blue-tinted box */
+.systray .unpinned-container {
+  border-radius: 8px;
+  background-color: var(--bg-systray-menu);
+  border: 1px solid var(--menu-border);
+  margin: 2px 4px;
+  padding: 0 2px;
+}
+.systray .pinned-container {
+  padding: 0 2px;
+}
+.systray .pinned-container:hover {
+  background: transparent;
+}
+.systray .button[dragging="true"] {
+  background-color: var(--bg-hover-primary);
+  border: 1px solid var(--blue-400);
+}
+.systray .unpinned-visibility-btn {
+  border-radius: 6px;
+  height: 20px;
+  width: 16px;
+  background-color: transparent;
+  border: none;
+  font-size: 14px;
+  outline: none;
+  /* NoFocus: Space on the bar can no longer re-click the popup anchor.
+       Works once YASB preserves qproperty-* case; inert on older builds. */
+  -qproperty-focuspolicy: 0;
+}
+/* Overflow tray icons open in a glass grid under the bar */
+.systray-popup {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(26, 36, 60, 0.72),
+    stop: 1 rgba(12, 19, 34, 0.68)
+  );
+  border: 1px solid var(--menu-border);
+  border-radius: var(--radius-popup);
+  padding: 6px;
+}
+.systray-popup-container {
+  background: transparent;
+}
+.systray-popup .button {
+  min-width: 34px;
+  max-width: 34px;
+  min-height: 34px;
+  max-height: 34px;
+  padding: 0;
+  margin: 2px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+}
+.systray-popup .button:hover {
+  background-color: var(--menu-highlight);
+  border: 1px solid var(--menu-border);
+}
+.systray-popup .button.drag-over {
+  background-color: var(--menu-highlight);
+  border: 1px solid var(--menu-border-strong);
+}
+
+/* Media — now-playing pill with a glass surface */
+.media-widget {
+  margin: 2px 5px 1px;
+  padding: 0 6px 0 3px;
+}
+.media-widget:hover {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(38, 53, 82, 0.68),
+    stop: 0.55 rgba(26, 36, 60, 0.56),
+    stop: 1 rgba(17, 26, 46, 0.52)
+  );
+  border: 1px solid rgba(205, 220, 214, 0.2);
+  border-top: 1px solid rgba(231, 239, 235, 0.26);
+}
+.media-widget .label {
+  color: var(--text-primary);
+  padding: 3px 10px 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.media-widget .label.alt {
+  color: var(--text-secondary);
+}
+.media-widget .btn {
+  color: var(--text);
+  padding: 0;
+  margin: 0 1px 4px;
+  min-width: 22px;
+  max-width: 22px;
+  min-height: 22px;
+  max-height: 22px;
+  border-radius: 11px;
+  font-family: var(--font-name-icons);
+  font-size: 11px;
+  font-weight: var(--font-normal);
+}
+.media-widget .btn.prev {
+  margin-left: 6px;
+}
+.media-widget .btn:hover {
+  color: var(--text-primary);
+  background-color: rgba(139, 187, 170, 0.2);
+}
+.media-widget .btn.play {
+  font-size: 12px;
+  color: var(--text);
+  background: transparent;
+  border: none;
+}
+.media-widget .btn.play:hover {
+  color: var(--text);
+  background: transparent;
+  border: none;
+}
+.media-widget .btn.disabled {
+  color: var(--overlay0);
+  font-size: 11px;
+  background: transparent;
+}
+.media-widget .btn.disabled:hover {
+  color: var(--overlay0);
+  background: transparent;
+}
+
+.media-menu {
+  min-width: 520px;
+  max-width: 620px;
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(28, 38, 62, 0.72),
+    stop: 1 rgba(15, 23, 42, 0.68)
+  );
+  border: 1px solid var(--menu-border);
+  border-top: 1px solid var(--menu-border);
+  border-radius: var(--radius-popup);
+  padding: 16px;
+}
+.media-menu .title {
+  font-size: 17px;
+  font-weight: var(--font-bold);
+  font-family: var(--font-name-primary);
+  color: var(--text-primary);
+  margin: 4px 0 0 18px;
+}
+.media-menu .artist {
+  font-size: 13px;
+  font-weight: var(--font-normal);
+  font-family: var(--font-name-primary);
+  color: var(--text-secondary);
+  margin: 2px 0 0 18px;
+}
+.media-menu .source {
+  font-size: 11px;
+  font-weight: var(--font-normal);
+  font-family: var(--font-name-primary);
+  color: var(--text-secondary);
+  background-color: var(--bg-hover-primary);
+  border: 1px solid var(--menu-border);
+  border-radius: 9px;
+  padding: 3px 10px;
+  margin: 0 0 0 14px;
+}
+.media-menu .btn {
+  font-family: var(--font-name-icons);
+  font-size: 15px;
+  font-weight: var(--font-normal);
+  margin: 12px 2px 0 2px;
+  min-width: 36px;
+  max-width: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  border-radius: 18px;
+  color: var(--menu-accent-light);
+}
+.media-menu .btn.prev {
+  margin-left: 18px;
+}
+.media-menu .btn:hover {
+  color: var(--text-primary);
+  background-color: var(--menu-highlight);
+}
+.media-menu .btn.play {
+  min-width: 44px;
+  max-width: 44px;
+  min-height: 44px;
+  max-height: 44px;
+  margin-top: 8px;
+  border-radius: 22px;
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 var(--menu-accent-light),
+    stop: 1 var(--menu-accent)
+  );
+  border: 1px solid var(--menu-border);
+  color: #17232d;
+  font-size: 18px;
+}
+.media-menu .btn.play:hover {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 #c2d2df,
+    stop: 1 var(--menu-accent-light)
+  );
+  border: 1px solid var(--menu-border-strong);
+}
+.media-menu .btn.disabled {
+  color: var(--overlay0);
+  background: transparent;
+  border: none;
+}
+.media-menu .btn.disabled:hover {
+  color: var(--overlay0);
+  background: transparent;
+  border: none;
+}
+.media-menu .media-timeline-container {
+  margin-top: 10px;
+}
+.media-menu .playback-time {
+  font-size: 11px;
+  font-family: var(--font-name-primary);
+  color: var(--text-secondary);
+  min-width: 42px;
+  margin: 0;
+}
+.media-menu .progress-slider {
+  height: 14px;
+  margin: 4px 2px 2px 2px;
+  border-radius: 3px;
+}
+.media-menu .progress-slider::groove {
+  background: var(--surface1);
+  height: 4px;
+  border-radius: 2px;
+}
+.media-menu .progress-slider::groove:hover {
+  background: var(--surface2);
+  height: 6px;
+  border-radius: 3px;
+}
+.media-menu .progress-slider::sub-page {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 1,
+    y2: 0,
+    stop: 0 var(--menu-accent),
+    stop: 1 var(--menu-accent-light)
+  );
+  border-radius: 2px;
+  height: 4px;
+}
+.media-menu .progress-slider::handle {
+  background: var(--menu-accent-light);
+  width: 12px;
+  height: 12px;
+  margin: -4px 0;
+  border-radius: 6px;
+}
+.media-menu .app-volume-container {
+  background-color: rgba(25, 35, 55, 0.55);
+  border: 1px solid var(--menu-border);
+  padding: 10px 7px;
+  border-radius: 14px;
+  margin-left: 12px;
+}
+.media-menu .app-volume-container .volume-slider {
+  padding: 8px;
+}
+.media-menu .app-volume-container .volume-slider::groove {
+  background: var(--surface2);
+  width: 4px;
+  border-radius: 2px;
+}
+.media-menu .app-volume-container .volume-slider::add-page {
+  background: var(--menu-accent);
+  border-radius: 2px;
+}
+.media-menu .app-volume-container .volume-slider::groove:hover {
+  background: var(--surface2);
+  width: 6px;
+  border-radius: 3px;
+}
+.media-menu .app-volume-container .volume-slider::sub-page {
+  background: rgba(10, 17, 32, 0.55);
+  border-radius: 3px;
+}
+.media-menu .app-volume-container .volume-slider::handle {
+  background: var(--menu-accent-light);
+  width: 10px;
+  height: 10px;
+  margin: 0 -3px;
+  border-radius: 5px;
+}
+.media-menu .app-volume-container .mute-button,
+.media-menu .app-volume-container .unmute-button {
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  font-family: var(--font-name-icons);
+  margin-top: 4px;
+}
+.media-menu .app-volume-container .unmute-button {
+  color: var(--text-secondary);
+}
+.media-menu .no-media {
+  font-size: var(--text-normal);
+  font-family: var(--font-name-primary);
+  color: var(--text-secondary);
+  padding: 28px 40px;
+}
+
+/* Notifications */
+.notification-widget .icon,
+.notification-widget .label {
+  color: var(--red);
+}
+.notification-widget .icon.new-notification {
+  color: var(--red);
+}
+.notification-menu {
+  background: qlineargradient(
+    x1: 0,
+    y1: 0,
+    x2: 0,
+    y2: 1,
+    stop: 0 rgba(24, 34, 56, 0.68),
+    stop: 1 rgba(12, 19, 34, 0.64)
+  );
+  border: 1px solid var(--menu-border);
+  border-radius: var(--radius-popup);
+  min-width: 390px;
+  max-width: 420px;
+  max-height: 640px;
+}
+.notification-menu .header {
+  padding: 12px 14px 8px 16px;
+}
+.notification-menu .header .title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.notification-menu .header .dnd,
+.notification-menu .header .clear-all {
+  color: var(--blue-200);
+  padding: 5px 10px;
+  margin-left: 4px;
+  border-radius: 8px;
+  background-color: rgba(205, 220, 214, 0.05);
+}
+.notification-menu .header .dnd.active {
+  color: var(--menu-accent-light);
+  background-color: var(--menu-highlight);
+}
+.notification-menu .header .dnd:hover,
+.notification-menu .header .clear-all:hover {
+  background-color: var(--menu-highlight);
+}
+.notification-menu .contents .section {
+  margin: 0 12px 10px 12px;
+}
+.notification-menu .contents .section-header {
+  padding: 4px 4px 6px 4px;
+}
+.notification-menu .contents .section-header .name {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.notification-menu .contents .item {
+  background-color: rgba(25, 35, 55, 0.38);
+  border: 1px solid rgba(205, 220, 214, 0.05);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+}
+.notification-menu .contents .item:hover {
+  background-color: rgba(31, 43, 68, 0.46);
+  border: 1px solid var(--menu-border);
+}
+.notification-menu .contents .item .title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.notification-menu .contents .item .time,
+.notification-menu .contents .item .attribution {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.notification-menu .contents .item .body {
+  font-size: 12px;
+  color: var(--subtext1);
+  max-height: 57px;
+  margin-top: 2px;
+}
+.notification-menu .contents .item .dismiss,
+.notification-menu .contents .section-header .clear-app {
+  font-family: var(--font-name-icons);
+  font-size: 10px;
+  color: var(--text-secondary);
+  padding: 4px;
+  border-radius: 5px;
+}
+.notification-menu .contents .item .dismiss:hover,
+.notification-menu .contents .section-header .clear-app:hover {
+  background-color: var(--menu-highlight);
+  color: var(--menu-accent-light);
+}
+.notification-menu .contents .more {
+  font-size: 12px;
+  color: var(--blue-300);
+  padding: 4px;
+}
+.notification-menu .contents .empty {
+  padding: 42px 0;
+}
+.notification-menu .contents .empty .icon {
+  font-family: var(--font-name-icons);
+  font-size: 38px;
+  color: var(--overlay1);
+}
+.notification-menu .contents .empty .text {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 10px;
+}
+.notification-menu .footer {
+  border-top: 1px solid rgba(205, 220, 214, 0.08);
+  padding: 10px 16px;
+}
+.notification-menu .footer .label {
+  font-size: 12px;
+  color: var(--blue-300);
+}
+
+/* Grouped widgets */
+/* Grouped widgets — the grouper's own widget frame is the capsule (same
+   element and same box model as .traffic-widget above). The inner .container
+   must add nothing: no margin, no border, no background. */
+.grouped-widgets {
+  padding: 0;
+}
+.grouped-widgets .container {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+/* 6px + 6px between neighbours = the same 12px used between icon and ring */
+.grouped-widgets .widget {
+  margin-top: 0;
+  margin-bottom: 0;
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.grouped-widgets .grouper-button {
+  background-color: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 10px;
+  padding: 0 4px 0 2px;
+  min-width: 12px;
+}
+.grouped-widgets .grouper-button:hover {
+  color: var(--text);
+}
+

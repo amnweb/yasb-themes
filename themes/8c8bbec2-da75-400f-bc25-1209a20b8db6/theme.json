@@ -1,0 +1,11 @@
+{
+    "id": "8c8bbec2-da75-400f-bc25-1209a20b8db6",
+    "name": "Lean",
+    "description": "A minimalist, color-neutral theme with subtle pastel accents, based on the Lunaris preset.  Quick launch keybinding Alt  Space",
+    "style": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/8c8bbec2-da75-400f-bc25-1209a20b8db6/styles.css",
+    "config": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/8c8bbec2-da75-400f-bc25-1209a20b8db6/config.yaml",
+    "readme": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/8c8bbec2-da75-400f-bc25-1209a20b8db6/readme.md",
+    "image": "https://raw.githubusercontent.com/amnweb/yasb-themes/main/themes/8c8bbec2-da75-400f-bc25-1209a20b8db6/image.png",
+    "author": "rodolphe-reynard",
+    "publish_date": "2026-12-24T23:09:36.144736"
+}
